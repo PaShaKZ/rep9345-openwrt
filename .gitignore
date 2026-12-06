@@ -1,0 +1,7 @@
+# build tree and downloads (see build/build.sh)
+work/
+# your own dumps and merged images contain device-unique data: never commit them
+*MERGED*
+*PRIVATE*
+*stock*dump*
+*.part

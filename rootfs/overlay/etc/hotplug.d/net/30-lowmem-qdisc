@@ -1,0 +1,13 @@
+#!/bin/sh
+# 16 MB RAM: short device queues, no bridge IGMP snooping queues.
+# busybox `ip` has no txqueuelen (tiny5 silently did nothing); write sysfs.
+dev="${INTERFACE:-$DEVICENAME}"
+[ -n "$dev" ] || exit 0
+[ "$ACTION" = add ] || [ "$ACTION" = register ] || exit 0
+case "$dev" in
+	lo) exit 0 ;;
+esac
+echo 32 > "/sys/class/net/$dev/tx_queue_len" 2>/dev/null || true
+if [ -e "/sys/class/net/$dev/bridge/multicast_snooping" ]; then
+	echo 0 > "/sys/class/net/$dev/bridge/multicast_snooping" 2>/dev/null || true
+fi

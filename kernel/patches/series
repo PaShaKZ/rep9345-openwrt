@@ -1,0 +1,5 @@
+0001-ath9k-ahb-add-OF-device-tree-probe-support-for-ath79.patch
+0002-ath9k-shrink-DMA-buffer-rings-for-a-16-MB-RAM-board.patch
+0003-ag71xx-shrink-DMA-rings-for-a-16-MB-RAM-board.patch
+0004-mac80211-cap-the-FQ-TXQ-memory-for-a-16-MB-RAM-board.patch
+0005-net-sched-default-qdisc-is-pfifo-instead-of-the-Open.patch

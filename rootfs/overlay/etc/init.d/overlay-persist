@@ -1,0 +1,13 @@
+#!/bin/sh /etc/rc.common
+# Pre-formatted jffs2 in the image should already be mounted. Sync and log RAM.
+START=97
+start() {
+	sync
+	if ! grep -q 'jffs2' /proc/mounts; then
+		logger -t overlay-persist "jffs2 not mounted, retrying mount_root"
+		/sbin/mount_root done 2>/dev/null || /sbin/mount_root 2>/dev/null || true
+		sync
+	fi
+	logger -t overlay-persist "mounts: $(grep -E 'jffs2|overlay|rootfs_data|tmpfs' /proc/mounts | tr '\n' ' ')"
+	logger -t overlay-persist "$(awk '/MemTotal:|MemFree:|MemAvailable:/ {printf "%s %s  ", $1,$2}' /proc/meminfo)"
+}

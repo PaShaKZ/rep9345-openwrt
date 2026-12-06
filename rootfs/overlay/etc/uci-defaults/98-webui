@@ -1,0 +1,25 @@
+#!/bin/sh
+# First boot: default admin password 'admin' (like Comfast), generate configs from /etc/config/webui
+grep -q '^root:[^:!*][^:]*:' /etc/shadow || printf 'admin\nadmin\n' | passwd root >/dev/null 2>&1
+uci -q set system.@system[0].hostname='REP9345'
+uci -q set system.@system[0].log_size='16'
+uci -q set system.@system[0].timezone='<+05>-5'
+uci -q set system.@system[0].zonename='Asia/Almaty'
+uci -q set uhttpd.main.max_requests='2'
+uci -q set uhttpd.main.max_connections='8'
+uci -q set uhttpd.main.script_timeout='60'
+uci -q set uhttpd.main.http_keepalive='0'
+uci -q delete uhttpd.main.listen_http
+uci -q add_list uhttpd.main.listen_http='0.0.0.0:80'
+uci -q delete uhttpd.main.listen_https
+uci -q set uhttpd.main.redirect_https='0'
+uci -q delete uhttpd.main.lua_prefix
+uci -q delete uhttpd.main.ubus_prefix
+uci -q set uhttpd.main.index_page='index.html'
+uci -q set dhcp.@dnsmasq[0].cachesize='50'
+uci commit
+/usr/sbin/webui-apply all noreload
+uci -q set network.lan.ipv6="0"
+uci -q set dhcp.@dnsmasq[0].filter_aaaa="1"
+uci commit
+exit 0

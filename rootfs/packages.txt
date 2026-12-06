@@ -1,0 +1,2 @@
+# Passed to the OpenWrt 19.07.10 ath79/tiny Image Builder as PACKAGES="..." (see build/build.sh)
+-ppp -ppp-mod-pppoe -odhcpd-ipv6only -odhcp6c -ip6tables -iptables -firewall -kmod-ipt-offload -uboot-envtools -opkg iw uhttpd rpcd relayd iwinfo jsonfilter

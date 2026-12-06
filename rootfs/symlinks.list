@@ -1,0 +1,4 @@
+etc/rc.d/K10wifi-late ../init.d/wifi-late
+etc/rc.d/S19regdom ../init.d/regdom
+etc/rc.d/S96wifi-late ../init.d/wifi-late
+etc/rc.d/S97overlay-persist ../init.d/overlay-persist

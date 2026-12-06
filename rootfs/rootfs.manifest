@@ -1,0 +1,600 @@
+(dir)  bin
+-> busybox  bin/ash
+5e8c4c8d292c90dc8cc5be0823b2d9ce20a0a30588addc92d8cac2050a85b473  bin/board_detect
+3aac6094aea8a05b61bbdd1fc8c5915d01d5428db5aedc31caabcbc12bc78a5f  bin/busybox
+-> busybox  bin/cat
+-> busybox  bin/chgrp
+-> busybox  bin/chmod
+-> busybox  bin/chown
+d1ae1ae6dcdb12b01152a9c0115abc4191a308a11ec232fcfef625906c7bf9c7  bin/config_generate
+-> busybox  bin/cp
+-> busybox  bin/date
+-> busybox  bin/dd
+-> busybox  bin/df
+-> busybox  bin/dmesg
+-> busybox  bin/echo
+-> busybox  bin/egrep
+-> busybox  bin/false
+-> busybox  bin/fgrep
+-> busybox  bin/fsync
+-> busybox  bin/grep
+-> busybox  bin/gunzip
+-> busybox  bin/gzip
+0e170cfb8015c2c589c58f835224aa3f6bb33e8a12eb07888e304ba27f54f548  bin/ipcalc.sh
+-> busybox  bin/kill
+-> busybox  bin/ln
+-> busybox  bin/lock
+-> busybox  bin/login
+-> busybox  bin/ls
+-> busybox  bin/mkdir
+-> busybox  bin/mknod
+-> busybox  bin/mktemp
+-> busybox  bin/mount
+-> busybox  bin/mv
+-> busybox  bin/netmsg
+-> busybox  bin/netstat
+-> busybox  bin/nice
+-> busybox  bin/passwd
+-> busybox  bin/pidof
+-> busybox  bin/ping
+-> busybox  bin/ping6
+-> busybox  bin/ps
+-> busybox  bin/pwd
+-> busybox  bin/rm
+-> busybox  bin/rmdir
+-> busybox  bin/sed
+-> busybox  bin/sh
+-> busybox  bin/sleep
+-> busybox  bin/sync
+-> busybox  bin/tar
+-> busybox  bin/touch
+-> busybox  bin/traceroute
+-> busybox  bin/traceroute6
+-> busybox  bin/true
+d6ec51fc5db6d6b50bc75dec9e847cadd8bf9812aab6896ffac785bac5950885  bin/ubus
+d1d83c6d7e89eeeb7abf0402cfd57ed29ba1efd3eb11458d0568facdf91fe8a7  bin/uclient-fetch
+-> busybox  bin/umount
+-> busybox  bin/uname
+-> busybox  bin/vi
+-> busybox  bin/zcat
+(dir)  dev
+(dir)  etc
+-> /tmp/TZ  etc/TZ
+69cebc2c7e76d8e5143666b92d846ff729c7d3a74c1eaed7df831ef5b84c1067  etc/banner
+fa1429cb2a86469f4ddf70f61e355b55788d33975992c6374f4c5ca7c03780f9  etc/banner.failsafe
+(dir)  etc/board.d
+6cf11ef132c3a4d4155d2c70fe7dd482edbfec36e2c7d0bd7db076f4be81a476  etc/board.d/01_leds
+04b89c12cdfecf478c295993dac183eefbec1ebd1113be68926354cb1458ad31  etc/board.d/02_network
+4b1ea067fbd340aa7e0d324604e7447943bd243a324c0cc56324a540702965a0  etc/board.d/03_gpio_switches
+e2c1ceb8b6105ecd17a2c0346f5e257552500cccad1fed4fadbfb7895437fbc5  etc/board.d/99-default_network
+(dir)  etc/config
+e90f7b32e9c4e8f526a435607f792aa0439dd69fabfe1038eed5b27efc616be0  etc/config/dhcp
+0198dbc97b5a9aac76a5c6233684571ccdcc91fcb735e91c36d2b06a98158589  etc/config/dropbear
+81a24774226d42c6ea53b531992335cc910094a7e17f80a803e680e2eededd4f  etc/config/rpcd
+d224c44848c9a59e321a599d48d5160efc66d74a802cf568640174c4b2806796  etc/config/uhttpd
+21cd3257f54c6c62fec6e741ce9d0ad4ee4edb2fb5bba6b4c97f081ffd1c68f5  etc/config/webui
+(dir)  etc/crontabs
+8789b2754e55ac134cb3abc74bc1b416184f832e3f5f785cd7b58f0fdd0a0e20  etc/device_info
+63b37a0aa0ee3e19ce255ed5133c432539dbec853ef53958a452f13e4466dc13  etc/diag.sh
+1e6ab19c1ae5e70d609ac7b6246541d52042e4dee1892f825266507ef52d7dfd  etc/dnsmasq.conf
+(dir)  etc/dropbear
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  etc/dropbear/dropbear_rsa_host_key
+56bda09b0aa3d1e88107bfa8a1c6e4449d5c1f47245dc1c4037ff9b5db163b7c  etc/ethers
+bdf59c1cd092f180f21815b7ac2aed1c5709a492f1396511631192ff610e5f00  etc/fstab
+8bb24e3ed7aa12ad74d648336d8b0d767784e82e6d9944ecb8a8659b772c44f4  etc/group
+c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd  etc/hosts
+bd5c49e3ea934a4caf4c2db7bf9827f8778caa8f6b83a7154c872afc181f778a  etc/hotplug-preinit.json
+(dir)  etc/hotplug.d
+(dir)  etc/hotplug.d/dhcp
+(dir)  etc/hotplug.d/firmware
+733429e10922c6e2c26d482923715bd5f4f4a5ffe5f56f6d629af08009ccdfce  etc/hotplug.d/firmware/10-ath9k-eeprom
+39ade62600b6613eab2c104d2bb2f11aab066a4613c103d9a17e4bb8ca4fba7e  etc/hotplug.d/firmware/11-ath10k-caldata
+(dir)  etc/hotplug.d/ieee80211
+743b5a61d22a3ae54f68646144c62fbd5202966f17b3ad6d2a4bf256e4a2befc  etc/hotplug.d/ieee80211/00-wifi-migration
+4d372d8a8bb1b08a9b82bf2178dabba2dd10ab85ecf3a11a4921579930fc8095  etc/hotplug.d/ieee80211/10-wifi-detect
+8dfc447289ea51331c292734d820ff91fb9d92681c79a720ab1502d318c65664  etc/hotplug.d/ieee80211/10_fix_wifi_mac
+(dir)  etc/hotplug.d/iface
+5bfefe4e0f70a0c57d715995c96c68505c41ea27dcf32f70b209b7fb548f67fb  etc/hotplug.d/iface/00-netstate
+(dir)  etc/hotplug.d/neigh
+(dir)  etc/hotplug.d/net
+d294992711d4fbb48d621b291ef440d50250de7d86969cb8d8f95cda52efaaab  etc/hotplug.d/net/00-sysctl
+e13aa2629e67ec2c7ba13c2e5faa2c83a66faca0997f03e9bc94604089451476  etc/hotplug.d/net/20-smp-tune
+e5384c8caebd6054ae85083059e3ba53a4657e2ee1de48989ddfdb36dec63ea3  etc/hotplug.d/net/30-lowmem-qdisc
+(dir)  etc/hotplug.d/ntp
+a0ad030e9545d46f057c0eb6be83af86eb36dd9088e9cba1628ead1dbf5af19a  etc/hotplug.d/ntp/25-dnsmasqsec
+(dir)  etc/hotplug.d/tftp
+780e4c24193f70674d849d54f6f655de61777c359f9a2746bc0c9cb4bac6a88c  etc/hotplug.json
+(dir)  etc/init.d
+015d09285b4e7c1269ff1a00ba2cfdadc67b380b58331a3f6cfb24bc991c0241  etc/init.d/boot
+c5808411f99a803fe7863552b4c4197abe5618f212c2bcfd2289849f704919cb  etc/init.d/cron
+87eab5b0393fabef42902d5fa59e12d90d236f4e39b9ca48409103605799f52e  etc/init.d/dnsmasq
+967c80f7667784b6b61e7469e854bb69e6322eec28ee0fd4fdac027226a8ef89  etc/init.d/done
+cd5e438e70888d45aaae2facc252b67d5427b36726e53c396c88a1effa9fb78a  etc/init.d/dropbear
+d54ceadad01035e34d737cd671d97504fd36baf50b2fc0f949087260919e92f8  etc/init.d/gpio_switch
+bb86ecb7f821e821e711da92d69df142ed498e9c554b50e55ca7d5ba0d073956  etc/init.d/led
+c523b4d08428d0b7f2fad34718831d25314b6d65cd79a234c53170d6484c28cf  etc/init.d/log
+564591446f8b5b887470459a732f6ae55226a2f616f5ad1e853ab23efc0c60c3  etc/init.d/network
+d803e876e6d70a983813a67018169d6ca4adc7cdcfb0611b946d9cba533808d6  etc/init.d/overlay-persist
+0707eed635f648302efb23689c867360028423026a9750cf2d563f882c11988a  etc/init.d/regdom
+ae30286b7110bf5e3d2469ffb2e97604f9c228b08e810dabe2f638b134802201  etc/init.d/relayd
+d3b13ae226735110252d16661dec3e8f30dda49abe843a2875cbbfc7dd77c8ea  etc/init.d/rpcd
+917f84932e01e79d90465de4eefffacd7154e61286dc74313ed965c757137c6c  etc/init.d/sysctl
+7bd44b069ae231e611f58edf92d7c5b8253d9931c66c3051618dd620b7ac2d5c  etc/init.d/sysfixtime
+01ce6602072075ba2b875416e8d7000e30e664c21fbd5d42898114a1398d01f4  etc/init.d/sysntpd
+dc76ce7950cc91a833547bcf5f2485fdb30d22cee414e5f48cd40bb7dd65b445  etc/init.d/system
+d5d84be00d97cadcb43134fe536efa40d629aa86277d8cfdce8e9e87c7d05fe6  etc/init.d/uhttpd
+b7e3dbb6d8d8c2f2fad0468bc1d4c0ad833adec164d701a7e59e2b579db9c2ce  etc/init.d/umount
+9954389574f10d45d2f8f8d4f736cce55eae506c6ef2803c249bd864b734af05  etc/init.d/urandom_seed
+acf65a0a31973b594dd4b717a10e0ea06e220af71ec3250f14468919dc6792e3  etc/init.d/urngd
+024b71f850f7e3995e1fe2db87eede98f03e215a7b6bbb26e16a514a8b442e00  etc/init.d/wifi-late
+e536d7a40a86efff3b7c93624fcc58219c26eee72d935d38b8f2bd9437331235  etc/inittab
+(dir)  etc/iproute2
+0b1d73102310eedcb0b6a6f1b104c40d9d7a33ab5150c88a4698d0d6ab2b8659  etc/iproute2/ematch_map
+a0712b1771c8d5f3e0dcf9a6314880e71aa3498ea1ae873535bdfcf70d814061  etc/iproute2/rt_protos
+f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8  etc/iproute2/rt_tables
+-> /tmp/localtime  etc/localtime
+(dir)  etc/modules-boot.d
+-> ../modules.d/30-gpio-button-hotplug  etc/modules-boot.d/30-gpio-button-hotplug
+(dir)  etc/modules.d
+342db076b01336d77ff823801145b9ac30c09a1ca7a4dd462006a5247ef91494  etc/modules.d/30-gpio-button-hotplug
+-> /proc/mounts  etc/mtab
+58ce849f8b48c0e3a022e76e579c7dd108678d6cf4eb426e35b010770d118687  etc/openwrt_release
+290c29a31fbe80ec18536fd4ca5d2416282d4c4342c91f7611c4843964caaf50  etc/openwrt_version
+(dir)  etc/opkg
+5159f76141baf6dc99a3d5a15184f2344dc93bf6a36eb3f33a4ae6d88ff897d9  etc/opkg/distfeeds.conf
+(dir)  etc/opkg/keys
+d102bdd75421c62490b97f520f9db06aadb44ad408b244755d26e96ea5cd3b7f  etc/opkg/keys/2f8b0b98e08306bf
+b1d09457cfbc36fccfe18382d65c54a2ade3e7fd3902da490a53aa517b512755  etc/opkg/keys/f94b9dd6febac963
+cf07cf7721f67aa99d2ebb6d23ed55a14faa3e03cb7b5ee6723dfea08130b555  etc/opkg/keys/key-build.pub
+-> ../usr/lib/os-release  etc/os-release
+54873e04d4e4a4d28f5bcd9cdb174a3c42a4824226e06030de68b5bdf59dc846  etc/passwd
+17688acff383c0c87649e1958c3f6f0bfc255caf3b9518e12c18f2069c074c4e  etc/preinit
+9e36315e247bae64a6027c973cb421ff6fd76b8eae5adbac824cc8ad63f5a996  etc/profile
+7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52  etc/protocols
+(dir)  etc/rc.button
+e3be88fc5e21d138e0f8fe8f6eb74da2f3664c5d130f764e79f24f6909513048  etc/rc.button/failsafe
+5e81f600a141e497058fdf1ccf3b619b74b19447302c41423234eb579527927b  etc/rc.button/power
+6423e1dc3179669ec513fe94db93aa08dfe186324f22705daaac7bba41a7d76c  etc/rc.button/reboot
+f58a639fd649767572f345b628960d5694ff51cd4dc829474d2651ad63a51adb  etc/rc.button/reset
+8e4f75daad6ae7fdfb99450d2317c8a36a5448c0bc3248afbe736eb4ba1ef5fa  etc/rc.button/rfkill
+56160d2b4403f3d2e0d5df05052a505d0e6946cc0e20bfe0ba66e628f61ce69d  etc/rc.button/wps
+79450c277f25b5369a60622662b55ccd44f53440734090cd25365e222b8b8780  etc/rc.common
+(dir)  etc/rc.d
+-> ../init.d/gpio_switch  etc/rc.d/K10gpio_switch
+-> ../init.d/wifi-late  etc/rc.d/K10wifi-late
+-> ../init.d/dropbear  etc/rc.d/K50dropbear
+-> ../init.d/log  etc/rc.d/K89log
+-> ../init.d/boot  etc/rc.d/K90boot
+-> ../init.d/network  etc/rc.d/K90network
+-> ../init.d/sysfixtime  etc/rc.d/K90sysfixtime
+-> ../init.d/umount  etc/rc.d/K90umount
+-> ../init.d/sysfixtime  etc/rc.d/S00sysfixtime
+-> ../init.d/boot  etc/rc.d/S10boot
+-> ../init.d/system  etc/rc.d/S10system
+-> ../init.d/sysctl  etc/rc.d/S11sysctl
+-> ../init.d/log  etc/rc.d/S12log
+-> ../init.d/rpcd  etc/rc.d/S12rpcd
+-> ../init.d/dropbear  etc/rc.d/S19dropbear
+-> ../init.d/regdom  etc/rc.d/S19regdom
+-> ../init.d/network  etc/rc.d/S20network
+-> ../init.d/uhttpd  etc/rc.d/S50uhttpd
+-> ../init.d/relayd  etc/rc.d/S80relayd
+-> ../init.d/gpio_switch  etc/rc.d/S94gpio_switch
+-> ../init.d/done  etc/rc.d/S95done
+-> ../init.d/led  etc/rc.d/S96led
+-> ../init.d/wifi-late  etc/rc.d/S96wifi-late
+-> ../init.d/overlay-persist  etc/rc.d/S97overlay-persist
+-> ../init.d/urandom_seed  etc/rc.d/S99urandom_seed
+515018aa94eb4937dade12dc0d69890b352af35a5ab5fb8203f9ed10990ac06f  etc/rc.local
+-> /tmp/resolv.conf  etc/resolv.conf
+754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc  etc/services
+0ac8a63175a2b65e829ba3619f8ffed636ea9aa01a05803347453774a990dcf4  etc/shadow
+8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a  etc/shells
+c02fe88dc055a1eaee9e7cb631760a3a5a9cea55610b42aa45196838c6f1a55e  etc/sysctl.conf
+(dir)  etc/sysctl.d
+824b1a4ddce0230d501fa245ab0035d8006b492ad9de1a951eea739254db3ea7  etc/sysctl.d/10-default.conf
+632b8786b984dda9220a6d238b5e730ba45283209725868176d63069243684e1  etc/sysctl.d/90-lowmem.conf
+9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6  etc/sysupgrade.conf
+(dir)  etc/uci-defaults
+0e71e070a87aa1dfbb204ff7d1719f2830a9a63e466d3afeae5f14b0aacb3d63  etc/uci-defaults/04_led_migration
+e6f43c3e586f9490ba7a8eeb8ec1dd2ce682ffde9802cd3e717f4d88e6ff149b  etc/uci-defaults/10_migrate-shadow
+20d37b524440687f32d39d05a585dba6af8135588595a1048b57126be7f7139f  etc/uci-defaults/12_network-generate-ula
+e278eb03250a32da3ab378bf1944d00e1c9b2c81dfd5e9f079ffe4b104ebcd2f  etc/uci-defaults/13_fix_group_user
+c5ede01603424acd7f3006f7ab782db9d2641051268c598ef169355a3ddf24de  etc/uci-defaults/98-webui
+(dir)  lib
+(dir)  lib/config
+859fb15a672996e1969a4a778195160a9818670a6c4556cab308448733b2c88a  lib/config/uci.sh
+(dir)  lib/firmware
+45e06600907c5e9a6198dc6087cd787dc4336756c13b0df055ff62d96cb646f4  lib/firmware/regulatory.db
+(dir)  lib/functions
+28545dd6778eeb9914df903ffb3946af727153524730e72c01623226bd736058  lib/functions.sh
+0f1019c4c35f2b80af6cba49f557647da4e46de536e52407c168540cd724bf09  lib/functions/k2t.sh
+379fc437787d940d0596ed5520dc85f718482e3031efcb22a6851f045398ae67  lib/functions/leds.sh
+829a2ee046365afce249dcdb0704f546c4aaf8810ea8a4a419f2490fb7ff44e0  lib/functions/migrations.sh
+45077da3184b8864d36b12da1307e5aa491c3a3ed44495a4082e9e6bbbee811d  lib/functions/network.sh
+a6db1c85c55627c99e8daf9cd5228a0752d33514ac1e2c32c1c44d10b9e83d2c  lib/functions/preinit.sh
+8a194acfaed585a7a505410a9838c9046c20e97c1c975a14ad8639f6d9a1099d  lib/functions/procd.sh
+afb750abd9c4b4eeb1e8dc5eb9f66c7d47774782494f2c168183390803db3b91  lib/functions/service.sh
+e56e221206627446202fffa4ef4223fdee85b2d2be2169a8de09c756a606cc19  lib/functions/system.sh
+c93059e71c9cba60280eeed76584a2ad326146dcc8eba8d763e5b5db45a70944  lib/functions/uci-defaults.sh
+-> libc.so  lib/ld-musl-mips-sf.so.1
+03507b37509b4c9ebf19a65ecbf08ddc1f1f9a7b0a161fa0b179c30c6e0b0c21  lib/libblobmsg_json.so
+0006c2ca91132eb81cffd275eee528b68f5387de6f8c2303ab1c4aa861573ee3  lib/libc.so
+ccdfcaef92c44eca3571dd5e8a2e9d9c8211be7be0d4229e0393adb1516ef0e8  lib/libfstools.so
+432c5b81f22c8d0e170fc1a951d7b91ffc1ebad76303e566dd6fc289c075015e  lib/libgcc_s.so.1
+e069b046b40c82c297992a5511acb5e0be824a78c7580cec64f30ed38871d2de  lib/libjson_script.so
+8f5bec1513da3a441ac3b535aed5faafd1c7808fde2de45dee217e3811482b28  lib/libsetlbf.so
+e9fcf6a40c587fdea2e3c0a47605002348c2844ef1508af7d111414b929fed2d  lib/libubox.so
+d3dd5fc43f765d2ea995335ae6316d31d5d97f25ee9284b0791e8d3e11e4e48c  lib/libubus.so.20210603
+8f623cac82ed112332a1d7629ed145c9eea99e1e1f18c8e5656b2da5a3665e97  lib/libuci.so
+ee986fb23a974cc15445b2fdc89a457e6239104c4c385b42e37555c495e474db  lib/libvalidate.so
+(dir)  lib/modules
+(dir)  lib/modules/4.14.275
+08c963539006a5cf394adc3d8c716f4c3d87d1c59bcdc6d7132dc8661c05b93a  lib/modules/4.14.275/gpio-button-hotplug.ko
+(dir)  lib/netifd
+8e0fcd47a6c1097942c586ac148539754dfd8c08afba29fe9f7456740a010edf  lib/netifd/dhcp.script
+9eb944eab3f7c24025b0a0c1fde3ba538415c25bb80c2c1db5f6067c9a8454f4  lib/netifd/hostapd.sh
+4a24e3747ba13831a13464d539b652fbf852fc446484cebf2eaa029216aabd64  lib/netifd/netifd-proto.sh
+e542b68244f75cc1c0d0b5954dbdb9027cd26558125b35461498cb63e172fd4d  lib/netifd/netifd-wireless.sh
+(dir)  lib/netifd/proto
+7c8ff00e947d1a018ff98b06deb0623658d86f959229155aff2496459f7f5332  lib/netifd/proto/dhcp.sh
+994b0dcc610bb42f7b232f0001b4e28bb0598ce45beb3b0dc78f9335b7ca5cc5  lib/netifd/utils.sh
+(dir)  lib/netifd/wireless
+64888d4c5c3ada9e006a8a29a8ae86e713a1331f13b7bad8cf8e04cac109ea46  lib/netifd/wireless/mac80211.sh
+(dir)  lib/network
+5a88e000f610beb3414fa18099b649780509d97a0dad6d24598504647f104e06  lib/network/config.sh
+861c4d4f59597505a3b9c2c96f5edce668807a3401c78262f52050aa954955bf  lib/network/switch.sh
+(dir)  lib/preinit
+a0a026ff909007e5a2eb8a84835e2d325e5addf81a0b4b2841dbb7de632c9b96  lib/preinit/00_preinit.conf
+4d990b8eaa58af81a0bcad63601069c399831cf7a1be686ef5169b2e6202e16f  lib/preinit/02_default_set_state
+18e49aa9e39c97650a10f6009084d77391b36a371254fb45deed4429a8f5a5ce  lib/preinit/02_sysinfo
+910acae7b622a51fb0765d9d7b1dce491e265c3869ee3200a759aa56c88d8cd4  lib/preinit/10_indicate_failsafe
+d7ed9f0c41c7da4d6abc74d72ab749f22dbbbff389154a9f1e4869f64707c8a4  lib/preinit/10_indicate_preinit
+390e701c90a70b84c3143c8364d834a183ae9b62cd85b891875d47e708f09dce  lib/preinit/30_failsafe_wait
+51109aaac386602319646d0d9b5f1522f7ec93609b91c4ba467673ab88b282ea  lib/preinit/40_run_failsafe_hook
+ed8181559bb32df866a8d9bed1ad756a84eee5381e7138d9f9d65e8a4ec40878  lib/preinit/50_indicate_regular_preinit
+4fdf73d58d9aa6d293a47c3817c69915928e409e60bf4df8a5a321b723df0ee6  lib/preinit/70_initramfs_test
+c7053b3a4c9d66c6aa4b224d98b77d4b59430b1851c6d4bc2190893d6cdf72cc  lib/preinit/80_mount_root
+8720cddbbcd83329fc33eac483552b95c981418385f5741bcd337b7aac4c68ed  lib/preinit/81_urandom_seed
+f37508fcfa7c406b3f8a6542ad78b8bb8798146d68d5f3f7b640a1f22fe05a72  lib/preinit/99_10_failsafe_login
+7b6e983be096cc74fc1338207a23c565bb66ac101bb130653c12279f056b62b1  lib/preinit/99_10_run_init
+(dir)  lib/upgrade
+9949c636efa8641e997efee0889bce596663d9cd796e86deadc202e6ac907bff  lib/upgrade/common.sh
+b849b405446a5e6b1467d67bdd712e3ade9d215c78cf2bf80264914e21dfeed3  lib/upgrade/do_stage2
+e6ab64dcbe5f2bb30cf3956f4875d27a8795df3a91e0c1266e08560d0294d07d  lib/upgrade/fwtool.sh
+(dir)  lib/upgrade/keep.d
+2f8bffbbf9fe16d83ab3dda7153c82034cb381eb9c3a538774add659e5681bec  lib/upgrade/keep.d/base-files
+f7b6ef73586c91ea174df52fc8874655582bf8035515001893af2af980d4c40e  lib/upgrade/keep.d/base-files-essential
+66d421048d74e49f7e98af3027f343278c75a1ce521d8bbc15dad356e7e992df  lib/upgrade/keep.d/uhttpd
+4acdb4bfc40a2861de732c5fa6c893dc49f58947a2681a0b141761ff10016cb6  lib/upgrade/platform.sh
+d9c1152e605be686df4501e35614f3dde881ba41bc84b0a9ca3861f786527349  lib/upgrade/stage2
+(dir)  lib/wifi
+1ef843c593a2757d6054c70179e18407b2245589c9ee09f218426e7e1c04ca6f  lib/wifi/mac80211.sh
+(dir)  mnt
+(dir)  overlay
+(dir)  proc
+(dir)  rom
+6872a8f54e62acb5613a43feb95dbe9222436aadce6dc2e17f9fcfe69cca870e  rom/note
+(dir)  root
+(dir)  sbin
+dfa6d1e3c9ae2e8db077e0bab6a53da68b17e1f7560744e4e39bbd38eb2e2ca6  sbin/askfirst
+ed3b96a8c64f3da254932a57ece3e96b6921638bae11b8a94abc90087821920b  sbin/devstatus
+6cf5041c8b9e525a4e4344a55fe87db2765505e36b7ba2c63fdf15b184974e5c  sbin/firstboot
+-> ../bin/busybox  sbin/halt
+66ce7dbf2a64211b65811ab573bcf834af05381b119039e9429e30e4c4213a40  sbin/hotplug-call
+-> ../bin/busybox  sbin/hwclock
+-> ../bin/busybox  sbin/ifconfig
+-> ifup  sbin/ifdown
+9c9261f7998c8c54dbaa06c1d78ce55a29f81f85a7befcafe19efa9a8a1c92db  sbin/ifstatus
+bf7c70a13024f6a927924aa6a9fd0f59dfee0095f6bdbb0a85122d14123a3866  sbin/ifup
+dac4a89715e2091fb7893c8139f3381c3cd1abda21c11cf9ef81fd1842b222f4  sbin/init
+-> kmodloader  sbin/insmod
+-> ../bin/busybox  sbin/ip
+-> jffs2reset  sbin/jffs2mark
+9a8557c539aedceca57a017251034860874c929be5e43da2b75403ed762ee293  sbin/jffs2reset
+30153136f70cc4f60e8090aac58a1d5e70b161aee6ccedce9cb0624b9e655e15  sbin/kmodloader
+285fdf8391d36d7dad1e2b008d3e71ab464ffe839fc830428cffa1677065f4d0  sbin/led.sh
+d8d5616abb90f69ad124b4f68476b5b6853175edc224da4fc18e472314d58737  sbin/logd
+ca6f6a71714ccd66b09cd7c6f048c3b47f76b6ae5945c269432025274579ee07  sbin/logread
+-> kmodloader  sbin/lsmod
+-> ../bin/busybox  sbin/mkswap
+-> kmodloader  sbin/modinfo
+-> kmodloader  sbin/modprobe
+32144564d21111e1b454f45857e8c6e6a664d438f06b763222e38357a19fa34c  sbin/mount_root
+14536a01188ae2df87581a74a7714c3c6da6d6dc6b7b94e64057ee251c8b8ece  sbin/mtd
+f03077b15f1479ea3e6b6ec904c21c3e81f6f1e87ba2b60b57c246f57afcc0c0  sbin/netifd
+-> ../bin/busybox  sbin/pivot_root
+0c6c15690dfa292cf613319cf293c09e02d148e0fa2135070ba71c8c4185802c  sbin/pkg_check
+-> ../bin/busybox  sbin/poweroff
+2ed1b75e484a5f48fc695f064d56b2f735152f001d460830673674a0e0259a76  sbin/procd
+-> ../bin/busybox  sbin/reboot
+a67261ce1b7e2447a13678be90c8965689ecda5b668f25a0459d0e20d15c50eb  sbin/reload_config
+-> kmodloader  sbin/rmmod
+-> ../bin/busybox  sbin/route
+a8155404dfc04684ef336f4f6c22ff0bd1b9cbb0f65e1a030b113e66b9f918cd  sbin/rpcd
+-> ../bin/busybox  sbin/start-stop-daemon
+-> ../bin/busybox  sbin/swapoff
+-> ../bin/busybox  sbin/swapon
+375858851f3d0a4803dfb8f2e6c8f5d354726f53cc7b623229e7485990856f7a  sbin/swconfig
+-> ../bin/busybox  sbin/switch_root
+-> ../bin/busybox  sbin/sysctl
+c3ffee908ae211f6be7a2f36b9d11a1b383a7f7f53370e009c6c24267a6117d1  sbin/sysupgrade
+8a64284b205d96ed21e0580bb2fe0a14ec0dca3a0658ff969fbac568024b4769  sbin/ubusd
+98d13302b5e95115fbf45dbfdc1a479d975da2aa627520ca11fda90cbe84e428  sbin/uci
+bcd8204dacf927adaa9248aa2b4b589a45854cbd9884a0331e3118af8e3b9235  sbin/udevtrigger
+-> ../bin/busybox  sbin/udhcpc
+d2956ff008866fcec620d418f6b67efe08e1ee6e585ef06af42b6343e59c7534  sbin/upgraded
+91c097d29c20a828c8481eb4d300477fea9da345b485f716de519019a5236550  sbin/urandom_seed
+e58596036dca3f036f05d1bce982f990eb8d3d298fbbdbbb8d7782105d95ce4c  sbin/urngd
+8173d6aefa1e96587e1efd58e110cefd05cf3802c769940e78b05dcbe6ba6748  sbin/validate_data
+abbaf313c4136073413cf52071b07edeed09c71f7214718bc26c3092c132f1d6  sbin/wifi
+(dir)  sys
+(dir)  tmp
+(dir)  usr
+(dir)  usr/bin
+-> ../../bin/busybox  usr/bin/[
+-> ../../bin/busybox  usr/bin/[[
+-> ../../bin/busybox  usr/bin/awk
+-> ../../bin/busybox  usr/bin/basename
+-> ../../bin/busybox  usr/bin/bunzip2
+-> ../../bin/busybox  usr/bin/bzcat
+-> ../../bin/busybox  usr/bin/clear
+-> ../../bin/busybox  usr/bin/cmp
+-> ../../bin/busybox  usr/bin/crontab
+-> ../../bin/busybox  usr/bin/cut
+-> ../sbin/dropbear  usr/bin/dbclient
+-> ../../bin/busybox  usr/bin/dirname
+-> ../sbin/dropbear  usr/bin/dropbearkey
+-> ../../bin/busybox  usr/bin/du
+-> ../../bin/busybox  usr/bin/env
+-> ../../bin/busybox  usr/bin/expr
+-> ../../bin/busybox  usr/bin/find
+-> ../../bin/busybox  usr/bin/flock
+-> ../../bin/busybox  usr/bin/free
+64901362fb11686d388d2cc56cffe577ce6e1204e26fbac5d8c1e7f35ed807f7  usr/bin/fwtool
+07aa8b35f55e720e205d46541d8cff4ee236858d17434a1448016afba47ff78c  usr/bin/getrandom
+-> ../../bin/busybox  usr/bin/head
+-> ../../bin/busybox  usr/bin/hexdump
+-> ../../bin/busybox  usr/bin/id
+7c9d4ae472d2a421e5a9e1432b8783317c2c832421ccf1e2c3b7da71067908c0  usr/bin/iwinfo
+d5a670e876d3b68a306ba0ab2a31f3ec4d0196be6e4d35efb28f544675e78777  usr/bin/jshn
+445d037f37582415b1b79b20860003d2594bd421921b6a77861ab15e661e20ab  usr/bin/jsonfilter
+-> ../../bin/busybox  usr/bin/killall
+-> ../../lib/libc.so  usr/bin/ldd
+-> ../../bin/busybox  usr/bin/less
+-> ../../bin/busybox  usr/bin/logger
+-> ../../bin/busybox  usr/bin/md5sum
+-> ../../bin/busybox  usr/bin/mkfifo
+-> ../../bin/busybox  usr/bin/nc
+-> ../../bin/busybox  usr/bin/nslookup
+-> ../../bin/busybox  usr/bin/pgrep
+-> ../../bin/busybox  usr/bin/printf
+-> ../../bin/busybox  usr/bin/readlink
+-> ../../bin/busybox  usr/bin/reset
+-> /usr/sbin/dropbear  usr/bin/scp
+-> ../../bin/busybox  usr/bin/seq
+-> ../../bin/busybox  usr/bin/sha256sum
+-> usign  usr/bin/signify
+-> ../../bin/busybox  usr/bin/sort
+-> /usr/sbin/dropbear  usr/bin/ssh
+-> ../../bin/busybox  usr/bin/strings
+-> ../../bin/busybox  usr/bin/tail
+-> ../../bin/busybox  usr/bin/tee
+-> ../../bin/busybox  usr/bin/test
+-> ../../bin/busybox  usr/bin/time
+-> ../../bin/busybox  usr/bin/top
+-> ../../bin/busybox  usr/bin/tr
+-> ../../bin/busybox  usr/bin/uniq
+-> ../../bin/busybox  usr/bin/uptime
+2b0fdda56952370b5ae613f770d488c68e05b472a9d25cc803baadc991ccc862  usr/bin/usign
+-> ../../bin/busybox  usr/bin/wc
+-> /bin/uclient-fetch  usr/bin/wget
+-> ../../bin/busybox  usr/bin/which
+-> ../../bin/busybox  usr/bin/xargs
+-> ../../bin/busybox  usr/bin/yes
+(dir)  usr/lib
+(dir)  usr/lib/dnsmasq
+356ea84d075568fffacac249ee1f5defb0f8491fad63c0385357985c464ad23d  usr/lib/dnsmasq/dhcp-script.sh
+d662acce5460d6bd8e895abe64471329627331dd8a32ed4b0c65013dea2849d8  usr/lib/libiwinfo.so
+-> libjson-c.so.2.0.2  usr/lib/libjson-c.so.2
+a01158d29a08bde423a13f06dca28c90971af2618c60ba7a3f2d05d691cde5af  usr/lib/libjson-c.so.2.0.2
+3ba5a2885dfb19743da6f9090fd8ddad40463dd978a7640b295091d30ee9dc46  usr/lib/libnl-tiny.so
+2e119d08b7ca08ac537b1d945f4d9a7acb72b850e2ff1251327bfe7218278996  usr/lib/libuclient.so
+(dir)  usr/lib/opkg
+(dir)  usr/lib/opkg/info
+66185fd1b0c9e24b3a62bc613aa9e75b53301271859ef94275c5431a53d126c1  usr/lib/opkg/info/base-files.conffiles
+7f0099739b32490c72e96b873140f08fb686bf8ffede57597a30adbf54611b22  usr/lib/opkg/info/base-files.control
+c8bdf6600f71d89eed3cd62356d21b2600f00dc7e1a900935e29f23a76deaf6d  usr/lib/opkg/info/base-files.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/base-files.prerm
+f6444564a355eaff6e235078445f74823488912291ca0baad9d89ec96844fb5c  usr/lib/opkg/info/busybox.control
+3650f34299066b6282507ad236296c374fba96354b6b4334bd9a0e48520cd5e4  usr/lib/opkg/info/busybox.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/busybox.prerm
+39d9024441fc70afeecf5dd138da9b40c6d394fe0aff6f1301d37edc12a50ecd  usr/lib/opkg/info/dnsmasq.conffiles
+6241f836f909e1785129de1db87956177c1bcba8afb0a754dfc9c50e8fd01eb2  usr/lib/opkg/info/dnsmasq.control
+c0d7350d17bcdba6d08162dfdd418e300a035fa94f91526afa6eb4bbcd64a3bb  usr/lib/opkg/info/dnsmasq.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/dnsmasq.prerm
+9be5244c4a0a64ff8e5e3ab50bf0f4fb6b5f0975fa524ff3142ff8678fdce910  usr/lib/opkg/info/dropbear.conffiles
+2ce79075eb9afee5098874b44694d5da6080d62795795a5a509993af2076a5c0  usr/lib/opkg/info/dropbear.control
+ce327c5ba091d1581db25978d47a6d055f5d41d4f95da650fd0c32eb1cb49058  usr/lib/opkg/info/dropbear.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/dropbear.prerm
+6183abb41b18b6e9ddcff51b9a24e243268961f14e32161f2ad7aebdf3a691ba  usr/lib/opkg/info/fstools.control
+0863181d0e6420f00cde6df8f2488a40e737f7cbb203489016ff96720bed4b67  usr/lib/opkg/info/fstools.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/fstools.prerm
+a1766be6ff9cd818ce909d9819c264686b590752017c9a19799ade584002b89d  usr/lib/opkg/info/fwtool.control
+11a1900c4e78dccbc5acdf2ff21b98c84f93d466654148022aeaeeba9e3f5f37  usr/lib/opkg/info/fwtool.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/fwtool.prerm
+89992c33ecbe7c28517f070cfc9de86e30a271fbed15bbec994d36c8a051d82f  usr/lib/opkg/info/getrandom.control
+1ae8f02233a5ab79221f954d3a40c3df5b223c6d2f88343d26440d5de76f822f  usr/lib/opkg/info/getrandom.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/getrandom.prerm
+2ee8a4ac9490cbafaf8fc9bffe01eb789fb0974cc3ab262c039c09dfd1b0f32c  usr/lib/opkg/info/hostapd-common.control
+cb364f451041b36362e8ac214eb4e34cd70b320f1a1ee9cca661a376cc2f00d6  usr/lib/opkg/info/hostapd-common.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/hostapd-common.prerm
+9e2e05ba17b54c3530c04cb3e95f54b4859ad021f577fce6a27541f992582ec6  usr/lib/opkg/info/iw.control
+6b4842def216ea5345e0ee22a571a0432e2fe269ff52e92f3a17f52dd1fa3420  usr/lib/opkg/info/iw.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/iw.prerm
+3fb6ecc4e52c2fb97f86268278eccbe610ed36fbf1601723bd745522415c630f  usr/lib/opkg/info/iwinfo.control
+4fb0497538d9b2c54b4b7b1a2e3edf5a20c577cece4e052eb5bab9a507214c78  usr/lib/opkg/info/iwinfo.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/iwinfo.prerm
+56ad1b39e80340d1e086b6a54adb1387c8a6b7ba6e017659b482c7cdbf1258eb  usr/lib/opkg/info/jshn.control
+708dda59e9042aa9818420a87d93caa77b7b68963f4975a2397bdcfccacb3f3f  usr/lib/opkg/info/jshn.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/jshn.prerm
+cd88030c05c1beae1d50feff5ea4c6edcbdb139994d24c7d9bc79f834882d2d1  usr/lib/opkg/info/jsonfilter.control
+0d626db5b257b2e2a9bdf50ef0a831178a5ce13c3ac53b7be80db7b8bda08d51  usr/lib/opkg/info/jsonfilter.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/jsonfilter.prerm
+bcf4031ba29a9fde06cab17569ea9d84c3a97d196a27936473e6852f7f55735f  usr/lib/opkg/info/kernel.control
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  usr/lib/opkg/info/kernel.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kernel.prerm
+bf0b742ec765e7527d00ee642da45eafd4cb30e81cc7a3c2dfc03e2dcffa0fd0  usr/lib/opkg/info/kmod-ath.control
+5382749bccad54ca5fd7467a1a9687c4981bda6b7f7479634cdc08d8a82c753d  usr/lib/opkg/info/kmod-ath.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-ath.prerm
+f13530d392cdc7fa6310fe0caa9f5a9cd93df316ba513b5effc4bef98ac98584  usr/lib/opkg/info/kmod-ath9k-common.control
+b1f99be1496e23dc5e6e04efef222b747146c011bbcc9393d7bbe03f2ead7786  usr/lib/opkg/info/kmod-ath9k-common.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-ath9k-common.prerm
+dc9469bfc69ce226d1d89c9fe71f6cafe1aba1e5ba9f34f7791a4ec96cb6e708  usr/lib/opkg/info/kmod-ath9k.control
+dbf466b7ac7ecbbee0f0e45e41bc27dd9e6b595f173308a29c34d76187cfdd37  usr/lib/opkg/info/kmod-ath9k.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-ath9k.prerm
+11199f5a25792d9e4d7b9291fcb1b529390d988fc031e3d07266ce09cfddaf52  usr/lib/opkg/info/kmod-cfg80211.control
+23b1f56b83e684a9491eb10db803c3b6925012191fae6889eb1d7134f32da0aa  usr/lib/opkg/info/kmod-cfg80211.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-cfg80211.prerm
+ad2b6bca26b3df7c9e9ae13d8896e77ea642bdba0b62f8f1504101b031282e1a  usr/lib/opkg/info/kmod-gpio-button-hotplug.control
+e34461d072b142c755180c36ca513ea645ea1512aef46e8a8ee159c8a700d745  usr/lib/opkg/info/kmod-gpio-button-hotplug.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-gpio-button-hotplug.prerm
+459f85fd4f1d9c6984ffcf91c8c54f56a1909b6b159e156282264656379d818b  usr/lib/opkg/info/kmod-mac80211.control
+3a1707f644a8d9158a68282a547e4de71c32b4ce637777814f4bd01e5f0db050  usr/lib/opkg/info/kmod-mac80211.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/kmod-mac80211.prerm
+9b6731963b9755f5edc553a2aa63348d59745e13690664bb3406e88da9b5818d  usr/lib/opkg/info/libblobmsg-json.control
+3c6627f8ba010af0095bcf2a655dc2776b91ac005e22c0fb53a2473572fa6e42  usr/lib/opkg/info/libblobmsg-json.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libblobmsg-json.prerm
+b2416caee50901127623d885aba447e3546ebcda2f0dce7542aecdd8db5fd49a  usr/lib/opkg/info/libc.control
+0a74bb663749f51f33478a38656a89a0904c414390f3bd92cd2176613e59d166  usr/lib/opkg/info/libc.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libc.prerm
+bdc6be046d97e9eebea1f09bc872d63e6996d725fedd4a6df5681ffc345d5f6a  usr/lib/opkg/info/libgcc1.control
+c70529a7731cc8a0b7ff6a60bc6a28af61f047ee0a5572e6fa62784236724585  usr/lib/opkg/info/libgcc1.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libgcc1.prerm
+88921fa8e226238de84e714d1790afb520f8ead75ea628dff60e74f03720586d  usr/lib/opkg/info/libiwinfo20181126.control
+425abec072303f8e0699e5a24739f3999548926914782671ccf75fb4e8296dd4  usr/lib/opkg/info/libiwinfo20181126.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libiwinfo20181126.prerm
+f293677a21ab740afd8cda8ec378797c2cdee294511985d9ab17ab78a2987b04  usr/lib/opkg/info/libjson-c2.control
+e9ddd252094897940f1ab9e1cc8fa17ef8983c8672b2e196854fd543b7d797ce  usr/lib/opkg/info/libjson-c2.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libjson-c2.prerm
+e785c14f5d9411032f4074d0a8dc21fda1c4ea8b2463a0cfadb78c051ccb3df3  usr/lib/opkg/info/libjson-script.control
+62fbf52803dbe51d2ee79b58b3f604cb259fea2b456c3c0b0cd4c94f58415a1d  usr/lib/opkg/info/libjson-script.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libjson-script.prerm
+ac0efa503b42c48601e73efafe4e746c55c1a57c0d4a59216793437a0e8fd96f  usr/lib/opkg/info/libnl-tiny.control
+c907146b98ccd9e91f8e6be54bdf9064cd3a3d1a3f191cc1dcb345dc2bac4084  usr/lib/opkg/info/libnl-tiny.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libnl-tiny.prerm
+46e74664ee9c8613695192b5cf51c13bf27b585554c419ac323a79eabc298091  usr/lib/opkg/info/libubox20191228.control
+27b29579a141a5121a218f512e458d88d7bc24c9860144e06a19e6be6215ca8e  usr/lib/opkg/info/libubox20191228.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libubox20191228.prerm
+bb0d9f06729e09b1477c459f0836eb82deac73db906937ce5963d1e9fbd2979e  usr/lib/opkg/info/libubus20210603.control
+4c59b7db1f1e19f20c47a78889ff71a770a4fea9821925fc0105cdaf3390cf35  usr/lib/opkg/info/libubus20210603.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libubus20210603.prerm
+888a2d2e4e932cbc12913f58fdf874b47130934341cd1f15b95c8534664a10c4  usr/lib/opkg/info/libuci20130104.control
+433acf109f4b9f7bdf448f09930cc1c00f9a6bc17cf34696c2b3cf6e8eacf522  usr/lib/opkg/info/libuci20130104.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libuci20130104.prerm
+7f7626c2e34b3575f8451c4de2b05ed1317b62ab5dd42be51c4d1cf9adb2d0ff  usr/lib/opkg/info/libuclient20160123.control
+5370e04c1ae8d3d8449daff5c059ea0e171f7b3b5aa14a43193052f7bcf21018  usr/lib/opkg/info/libuclient20160123.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/libuclient20160123.prerm
+70e2d82fae2530081a2fdd83de27430073395d8a74d5b957a5374c05d497abde  usr/lib/opkg/info/logd.control
+b2dd80122f36f9160e0ce8759c8ff626e711f8f54fcb9ff09670f9d4fd58a7cc  usr/lib/opkg/info/logd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/logd.prerm
+01f04fd46242c86baf33acfa792ff12e47c592fb7c0dfb91884fb1a0013cfb39  usr/lib/opkg/info/mtd.control
+754beb0269465d59bd105b85e9ddc468f7bbe1dc6b7e6b6fe57f736021149434  usr/lib/opkg/info/mtd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/mtd.prerm
+5f336f590836d43cd89667db903822513b6ba651318de4a0c95b57fb1712cfa1  usr/lib/opkg/info/netifd.control
+549330e7ff7a09e693201649f209615e08806d9b966016c2fe0dda2cac020dda  usr/lib/opkg/info/netifd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/netifd.prerm
+4bdb9bb4f64514205fa76726df83aa46d64ff0ad7ef330527760b103d8610db6  usr/lib/opkg/info/openwrt-keyring.control
+06581d21b19d3eb374b129fe0102efe30f64e16bb09be802f388c04e74f3be52  usr/lib/opkg/info/openwrt-keyring.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/openwrt-keyring.prerm
+212a404a0aae0bf9755fc6b4b7fa4648eaeccb8f59752160536c15a0604b2a59  usr/lib/opkg/info/procd.control
+5de4fbb9fa4694365ead43f8b0f1912683262ca27a1ed0bcbd29c4e7378bf093  usr/lib/opkg/info/procd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/procd.prerm
+bd5f4ef0628b65e62235d9932c9eaf30a626a2f58a23358c477cefef69ef4017  usr/lib/opkg/info/relayd.control
+e2ae9bcf190c35954e425de813e2d422b9c6ca860cf5bda828019234b9e10495  usr/lib/opkg/info/relayd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/relayd.prerm
+825f5df450644de29402068e65cba5cca083fe8b37e42b69750c93ffc30f437d  usr/lib/opkg/info/rpcd.conffiles
+ed268fe15b8207f887aecb1e13612cdfebf1d774d146b6336511813fbf3fdf14  usr/lib/opkg/info/rpcd.control
+f738a53284de6b86c1ba2ee1f70d62755efc4f010323acebfd957e2164f438b7  usr/lib/opkg/info/rpcd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/rpcd.prerm
+9c537a0ed456e1e9a7af5d0d73ccb00bed83b8b4336ec36121718fd605a83dcb  usr/lib/opkg/info/swconfig.control
+09a3a6decdeb89df724acf9d4a5561f5e0e203499aae085aa66ae3396be33227  usr/lib/opkg/info/swconfig.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/swconfig.prerm
+faa297b3a5515bba3ec288c005a2bd65bf8a6546e4bfeae30c9ec38b0dda98e4  usr/lib/opkg/info/ubox.control
+72833565a7d55a9547c89391ab30d2c0249c31bb0b110d10f587e9df69511932  usr/lib/opkg/info/ubox.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/ubox.prerm
+41a5e4b3597de934feb261a8d0f9f1d6b86de5f827f3325f0551581a73239337  usr/lib/opkg/info/ubus.control
+4e239034b1a491631907065c8da47955f0c53cec432ef2bd94f7d4359f69f17e  usr/lib/opkg/info/ubus.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/ubus.prerm
+28a7fea4bec5eeebbd666e22afa99ea944a10eaa3f2d2cca6a565eb6bab10f03  usr/lib/opkg/info/ubusd.control
+49ca4f8dcba1a4526eac0a8328baf77b4021edf480402aabd074a541ca809d7d  usr/lib/opkg/info/ubusd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/ubusd.prerm
+9428973ac16413530fe61e038a2ccd66be0614e033000c1a2603623d37efad5b  usr/lib/opkg/info/uci.control
+18f95f1be5a566b0fbc4358937d8c69089fe822b20b0ae76935c2617d2e11245  usr/lib/opkg/info/uci.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/uci.prerm
+cb3ade1088581c10162a8742d71a4977b454c1a871092be5deaac759f8595ab6  usr/lib/opkg/info/uclient-fetch.control
+b0e50f6d037cca5926d4efd2b4cf7a5fc7fec531cae9ca8c73ab3415a1abee3c  usr/lib/opkg/info/uclient-fetch.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/uclient-fetch.prerm
+9ee76bc0c9716e2a265d36af78c1a6bdc704bc0288af96b9a589fd6bf9bd70ee  usr/lib/opkg/info/uhttpd.conffiles
+8207f58f5104f0a1061903cef995bab12774cebda89cd53e46daf25e793992d1  usr/lib/opkg/info/uhttpd.control
+30bab28ce46dff23d9f790fcc85827bb784bf7ae35cd151e54ec49fd65d7a40e  usr/lib/opkg/info/uhttpd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/uhttpd.prerm
+b89de5ca09b4852c38ec13b6125588dc01914c2fcbde3d77d86526a2d4996772  usr/lib/opkg/info/urandom-seed.control
+58912483a6cb3061a2f3c8aa3164cb0ec5fd24b2beb140f9bc7e8c575d6e2de0  usr/lib/opkg/info/urandom-seed.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/urandom-seed.prerm
+2d307b9e3c1279d1a9012057490cf4f3eb83e397418c2d6c9e7144ae2c71c238  usr/lib/opkg/info/urngd.control
+9b24ed77da217c6f038efba32e96d1ddb99512112a78a45b886c09c9735a61df  usr/lib/opkg/info/urngd.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/urngd.prerm
+cfc2a14b9aa5f80c084436f651dcd8b67db6f2f99f33b9f2602fb814ce43a21b  usr/lib/opkg/info/usign.control
+7423f3376b89636195d9ee161cf86a1d35d15226e27391e6b2ab642cc34517dc  usr/lib/opkg/info/usign.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/usign.prerm
+d8f7f84914bb1e14900db40ef374bba566022a6ec48569b03418fc4582348414  usr/lib/opkg/info/wireless-regdb.control
+d4873a4824071954de0cdf0966b6749181a578f83c93fae8898fc6a615421d30  usr/lib/opkg/info/wireless-regdb.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/wireless-regdb.prerm
+77a67944f7f7b387be1a9c78bab7e94061c2634942b69b47f14227e4cd8872cf  usr/lib/opkg/info/wpad-mini.control
+3ed31ae7047329bf5e2c1e6c459cd15187be72b4c0f53d2a02461812789fad1d  usr/lib/opkg/info/wpad-mini.list
+ed0f3b379f15894bd3877e9654f8edb919f4ffd8868753aa62ccfb93a09670d9  usr/lib/opkg/info/wpad-mini.prerm
+e8b39bb779e48e7c892c283f86de94e23791d07b2361a86b7fd7b487e3e3af17  usr/lib/opkg/status
+c415fb86e86cc37703ff81dbd8dc2631e909c1ceb92876810d9fbea5a0e561fb  usr/lib/os-release
+(dir)  usr/lib/webui
+(dir)  usr/libexec
+c159db82fb4c8a0c4c954539db114fbb693fdc3a9d9ef02a10823f67ab4a092c  usr/libexec/login.sh
+3aa49b4fd448efd7ff19cfc91cc419488d32efec59efee5bf3da39367fe40c91  usr/libexec/validate_firmware_image
+(dir)  usr/sbin
+-> ../../bin/busybox  usr/sbin/brctl
+-> ../../bin/busybox  usr/sbin/chroot
+-> ../../bin/busybox  usr/sbin/crond
+beb9f4bc6dd9e86b81e9ce51b942eb077624402ed23b7c086c6df3e117346fd4  usr/sbin/dnsmasq
+45c526b4d96ed55426cbbd37c5fb4f101b3b51f5b52be34771807ca968db0676  usr/sbin/dropbear
+-> wpad  usr/sbin/hostapd
+1f5138d3927ddee119cc4840ce8f4765dbc46a848652af66543c6737c7a16a9f  usr/sbin/iw
+-> ../../bin/busybox  usr/sbin/ntpd
+1c3998df46000956d7ccd194c6b72c4011e7891760e682b9f2dda316e626f29f  usr/sbin/ntpd-hotplug
+9440979b5107e9a291368b164b3b380db30a07b3c6d565cdf154060f3ab5c072  usr/sbin/relayd
+87c16f4afc3921547e68ba96f08468260c982ccdd0ac8b9c2c469c3757f3cf79  usr/sbin/uhttpd
+ff8d68c529e6b6997cb4351908c58e272a1c74d6fce26b554f27cf45ea7a81a2  usr/sbin/webui-apply
+f1f6de90a6249b7f9d28ef987f7dd9e95074f7774c8f9e526da500d0390b0871  usr/sbin/webui-watchdog
+-> wpad  usr/sbin/wpa_supplicant
+25704d822f541cc436820c65ac1f459eb57d173e59c230ebea08747ebc304074  usr/sbin/wpad
+(dir)  usr/share
+(dir)  usr/share/acl.d
+bfbbd1f44836fe3da5d77a5c5f7533303c6968fa979a2788149343bd7cae3625  usr/share/acl.d/dnsmasq_acl.json
+(dir)  usr/share/dnsmasq
+a9fec9132087a29e864e5cd22ec849e8d7f65056ecbaa2f5e4a021626ea46f85  usr/share/dnsmasq/dhcpbogushostname.conf
+0a12cf2bca81cb16a86829502cf94bdd3cba110e73ce6a49990e775a480d768a  usr/share/dnsmasq/rfc6761.conf
+(dir)  usr/share/libiwinfo
+1c0ade3c8fa350dc538c3ca085bd626fa6859c75cd6900176b44f97a0fec0742  usr/share/libiwinfo/hardware.txt
+(dir)  usr/share/libubox
+c5056cf87f47d12625a5695cfc1f5b48df4807b9095665dd9c682ca977d1eb59  usr/share/libubox/jshn.sh
+(dir)  usr/share/rpcd
+(dir)  usr/share/rpcd/acl.d
+f9ffec0554e0dd2e429f7c1fc843393c6bd97c4af843ba8f4c0d1020a7d22a67  usr/share/rpcd/acl.d/unauthenticated.json
+(dir)  usr/share/udhcpc
+1e1d411dd3855de37668dbc2f7226ec14cc9997da95b3ebf040dc429abb23aea  usr/share/udhcpc/default.script
+-> tmp  var
+(dir)  www
+0e6df15518dd07e38d79d5696b7c19a5053349fa0c606f3055b605fb96ac47dd  www/app.js
+(dir)  www/cgi-bin
+208dac47958c270f30dde5c43a56fdd8121127b382886b577c2f745ab31af0e5  www/cgi-bin/api
+ea176b42a5b01db5505f32f86a93dfeb58905599ee89b7eddf3ed9036d8e4962  www/index.html
+4f3305865cafcd353a3ec0f828ea50af653396315b12d4c7bfc451365e2f7508  www/style.css

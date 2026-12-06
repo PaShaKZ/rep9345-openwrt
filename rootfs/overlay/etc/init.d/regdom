@@ -1,0 +1,13 @@
+#!/bin/sh /etc/rc.common
+# Short device queues + no bridge multicast snooping (16 MB RAM).
+# Regulatory domain is NOT set here: no CRDA / internal regdb in this kernel, `iw reg set` never takes effect (tiny5 waited ~13 s for nothing).
+START=19
+boot() { start; }
+start() {
+	local dev
+	for dev in eth0 eth1 wlan0 wlan1 br-lan; do
+		[ -d "/sys/class/net/$dev" ] || continue
+		echo 32 > "/sys/class/net/$dev/tx_queue_len" 2>/dev/null || true
+		[ -e "/sys/class/net/$dev/bridge/multicast_snooping" ] && echo 0 > "/sys/class/net/$dev/bridge/multicast_snooping" 2>/dev/null || true
+	done
+}

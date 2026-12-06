@@ -1,0 +1,283 @@
+#!/bin/sh
+# REP9345 web UI backend (POSIX sh, uci/ubus/iwinfo/jsonfilter/jshn)
+. /usr/share/libubox/jshn.sh
+
+A=${QUERY_STRING#*a=}; A=${A%%&*}; A=${A%%[^a-z_]*}
+M="$REQUEST_METHOD"
+
+out() { echo "Status: ${2:-200} X"; echo "Content-Type: application/json"; echo "Cache-Control: no-store"; echo; echo "$1"; exit 0; }
+err() { json_init; json_add_string error "$1"; out "$(json_dump)" "${2:-400}"; }
+ok()  { json_init; json_add_boolean ok 1; [ -n "$1" ] && json_add_string msg "$1"; out "$(json_dump)"; }
+
+BODY=""
+if [ "$M" = POST ] && [ "$A" != restore ]; then
+	[ "${CONTENT_LENGTH:-0}" -gt 65536 ] && err "too large" 413
+	[ "${CONTENT_LENGTH:-0}" -gt 0 ] && BODY=$(head -c "$CONTENT_LENGTH")
+	# CSRF: only same-origin JS can set a JSON content type + Authorization header
+	case "$CONTENT_TYPE" in application/json*) ;; *) err "bad content type" 415 ;; esac
+fi
+jget() { jsonfilter -s "$BODY" -e "@.$1" 2>/dev/null; }
+
+session_ok() {
+	TOK=${HTTP_AUTHORIZATION#Bearer }; TOK=${TOK#bearer }
+	[ -n "$TOK" ] || return 1
+	ubus call session get "{\"ubus_rpc_session\":\"$TOK\"}" >/dev/null 2>&1
+}
+
+# ---------------- public ----------------
+case "$A" in
+login)
+	[ "$M" = POST ] || err "POST only" 405
+	P=$(jget password)
+	json_init; json_add_string username root; json_add_string password "$P"; json_add_int timeout 1800
+	R=$(ubus call session login "$(json_dump)" 2>/dev/null)
+	T=$(echo "$R" | jsonfilter -e '@.ubus_rpc_session' 2>/dev/null)
+	[ -n "$T" ] || { sleep 2; err "Неверный пароль" 403; }
+	json_init; json_add_string token "$T"; out "$(json_dump)" ;;
+esac
+
+session_ok || err "auth" 401
+
+# ---------------- helpers ----------------
+KEYS="mode wan_port lan_proto lan_ip lan_mask lan_gw lan_dns dhcp_on dhcp_start dhcp_limit dhcp_lease
+wan_proto wan_ip wan_mask wan_gw wan_dns ppp_user ppp_pass wan_mtu country channel htmode txpower distance
+ap_on ssid enc key hidden maxassoc isolate wmm macfilter maclist sta_ssid sta_bssid sta_enc sta_key
+wd_on wd_host wd_interval wd_fails wd_action rb_on rb_time rb_days led_on"
+
+isip()  { echo "$1" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$'; }
+valid() { # key value
+	case "$2" in *"
+"*) return 1 ;; esac
+	case "$1" in
+	mode) case "$2" in ap|repeater|client|wds) ;; *) return 1 ;; esac ;;
+	lan_ip|lan_mask|wan_ip|wan_mask) isip "$2" || return 1 ;;
+	lan_gw|wan_gw) [ -z "$2" ] || isip "$2" || return 1 ;;
+	lan_dns|wan_dns) for d in $2; do isip "$d" || return 1; done ;;
+	lan_proto) case "$2" in static|dhcp) ;; *) return 1 ;; esac ;;
+	wan_proto) case "$2" in static|dhcp|pppoe) ;; *) return 1 ;; esac ;;
+	enc|sta_enc) case "$2" in none|psk2|psk-mixed|psk) ;; *) return 1 ;; esac ;;
+	key|sta_key) [ -z "$2" ] || [ ${#2} -ge 8 -a ${#2} -le 63 ] || return 1 ;;
+	ssid) [ ${#2} -ge 1 -a ${#2} -le 32 ] || return 1 ;;
+	sta_ssid) [ ${#2} -le 32 ] || return 1 ;;
+	sta_bssid) [ -z "$2" ] || echo "$2" | grep -Eq '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' || return 1 ;;
+	maclist) for m in $2; do echo "$m" | grep -Eq '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' || return 1; done ;;
+	channel) case "$2" in auto|[1-9]|1[01]) ;; *) return 1 ;; esac ;;
+	htmode) case "$2" in HT20|HT40) ;; *) return 1 ;; esac ;;
+	macfilter) case "$2" in disable|allow|deny) ;; *) return 1 ;; esac ;;
+	wd_action) case "$2" in reboot|wifi) ;; *) return 1 ;; esac ;;
+	wan_port) case "$2" in eth0|eth1) ;; *) return 1 ;; esac ;;
+	rb_time) echo "$2" | grep -Eq '^([01]?[0-9]|2[0-3]):[0-5][0-9]$' || return 1 ;;
+	rb_days) echo "$2" | grep -Eq '^(\*|[0-6](,[0-6])*)$' || return 1 ;;
+	dhcp_start|dhcp_limit|maxassoc|distance|txpower|wd_interval|wd_fails|wan_mtu)
+		[ -z "$2" ] || { echo "$2" | grep -Eq '^[0-9]{1,5}$' || return 1; } ;;
+	dhcp_lease) echo "$2" | grep -Eq '^[0-9]+[mhd]?$' || return 1 ;;
+	*_on|hidden|isolate|wmm) case "$2" in 0|1) ;; *) return 1 ;; esac ;;
+	country) echo "$2" | grep -Eq '^[A-Z]{2}$' || return 1 ;;
+	esac
+	return 0
+}
+ifname_of() { ubus call network.wireless status 2>/dev/null | jsonfilter -e "@.radio0.interfaces[@.section='$1'].ifname" 2>/dev/null; }
+rxtx() { [ -n "$1" ] && [ -d /sys/class/net/$1 ] && json_add_string "$2" "$(cat /sys/class/net/$1/statistics/rx_bytes) $(cat /sys/class/net/$1/statistics/tx_bytes)"; }
+
+case "$A" in
+get)
+	json_init
+	for k in $KEYS; do json_add_string "$k" "$(uci -q get webui.main.$k)"; done
+	json_add_string hostname "$(uci -q get system.@system[0].hostname)"
+	json_add_string zonename "$(uci -q get system.@system[0].zonename)"
+	json_add_string ntp_on "$(uci -q get system.ntp.enabled || echo 1)"
+	json_add_string ntp_servers "$(uci -q get system.ntp.server)"
+	out "$(json_dump)" ;;
+
+set)
+	[ "$M" = POST ] || err "POST only" 405
+	json_load "$BODY" || err "bad json"
+	N=0
+	BATCH=/tmp/webui-uci.$$
+	: > "$BATCH"
+	for k in $KEYS; do
+		json_get_var v "$k" || continue
+		valid "$k" "$v" || { rm -f "$BATCH"; err "Неверное значение: $k"; }
+		printf "set webui.main.%s='%s'\n" "$k" "$v" >> "$BATCH"
+		N=$((N+1))
+	done
+	json_get_var v hostname && { echo "$v" | grep -Eq '^[A-Za-z0-9-]{1,32}$' || { rm -f "$BATCH"; err "Неверное имя"; }; echo "set system.@system[0].hostname=$v" >> "$BATCH"; }
+	if json_get_var v zonename && json_get_var TZ tz; then
+		echo "$TZ$v" | grep -q "[\"'\`\$\\]" && { rm -f "$BATCH"; err "tz"; }
+		echo "set system.@system[0].zonename=$v" >> "$BATCH"
+		echo "set system.@system[0].timezone=$TZ" >> "$BATCH"
+	fi
+	json_get_var v ntp_on && { valid x_on "$v" || { rm -f "$BATCH"; err ntp; }; echo "set system.ntp.enabled=$v" >> "$BATCH"; echo "set system.ntp.enable_server=0" >> "$BATCH"; }
+	if json_get_var v ntp_servers; then
+		echo "delete system.ntp.server" >> "$BATCH"
+		for s in $v; do echo "$s" | grep -Eq '^[A-Za-z0-9.-]+$' || { rm -f "$BATCH"; err "ntp server"; }; echo "add_list system.ntp.server=$s" >> "$BATCH"; done
+	fi
+	echo "commit webui" >> "$BATCH"
+	echo "commit system" >> "$BATCH"
+	uci batch < "$BATCH" || { rm -f "$BATCH"; err "uci" 500; }
+	rm -f "$BATCH"
+	json_get_var AP apply || AP=
+	case "$AP" in
+	wifi)    ( sleep 1; /usr/sbin/webui-apply wifi ) >/dev/null 2>&1 </dev/null & ;;
+	net|all) ( sleep 2; /usr/sbin/webui-apply "$AP" ) >/dev/null 2>&1 </dev/null & ;;
+	sys)     /usr/sbin/webui-apply sys >/dev/null 2>&1
+	         /etc/init.d/system reload >/dev/null 2>&1; /etc/init.d/sysntpd restart >/dev/null 2>&1 ;;
+	esac
+	ok "saved" ;;
+
+status)
+	json_init
+	json_add_string model "$(cat /tmp/sysinfo/model 2>/dev/null)"
+	. /etc/openwrt_release
+	json_add_string fw "$DISTRIB_DESCRIPTION"
+	json_add_string kernel "$(uname -r)"
+	json_add_string hostname "$(uci -q get system.@system[0].hostname)"
+	json_add_string uptime "$(cut -d' ' -f1 /proc/uptime)"
+	json_add_string load "$(cut -d' ' -f1-3 /proc/loadavg)"
+	json_add_string date "$(date '+%Y-%m-%d %H:%M:%S')"
+	json_add_string mem "$(awk '/^MemTotal|^MemFree|^Buffers|^Cached|^MemAvailable/{printf "%s=%s ",$1,$2}' /proc/meminfo)"
+	json_add_string mode "$(uci -q get webui.main.mode)"
+	json_add_string mac "$(cat /sys/class/net/eth0/address 2>/dev/null)"
+	LS=$(ubus call network.interface.lan status 2>/dev/null)
+	json_add_string lan_ip "$(echo "$LS" | jsonfilter -e '@["ipv4-address"][0].address' 2>/dev/null)"
+	for W in wan wwan; do
+		WS=$(ubus call network.interface.$W status 2>/dev/null) || continue
+		json_add_string wan_if "$W"
+		json_add_string wan_up "$(echo "$WS" | jsonfilter -e '@.up')"
+		json_add_string wan_ip "$(echo "$WS" | jsonfilter -e '@["ipv4-address"][0].address' 2>/dev/null)"
+		json_add_string wan_gw "$(echo "$WS" | jsonfilter -e '@.route[@.target="0.0.0.0"].nexthop' 2>/dev/null)"
+		json_add_string wan_dns "$(echo "$WS" | jsonfilter -e '@["dns-server"][*]' 2>/dev/null | tr '\n' ' ')"
+		json_add_string wan_dev "$(echo "$WS" | jsonfilter -e '@.l3_device' 2>/dev/null)"
+		break
+	done
+	APIF=$(ifname_of ap); STIF=$(ifname_of sta)
+	json_add_string ap_if "$APIF"; json_add_string sta_if "$STIF"
+	if [ -n "$APIF" ]; then
+		I=$(iwinfo "$APIF" info 2>/dev/null)
+		json_add_string ap_ssid "$(echo "$I" | sed -n 's/.*ESSID: "\(.*\)"/\1/p')"
+		json_add_string ap_chan "$(echo "$I" | sed -n 's/.*Channel: \([0-9]*\).*/\1/p')"
+		json_add_string ap_txp "$(echo "$I" | sed -n 's/.*Tx-Power: \([0-9]* dBm\).*/\1/p')"
+		json_add_string ap_rate "$(echo "$I" | sed -n 's/.*Bit Rate: \(.*\)/\1/p')"
+	fi
+	if [ -n "$STIF" ]; then
+		I=$(iwinfo "$STIF" info 2>/dev/null)
+		json_add_string sta_ssid "$(echo "$I" | sed -n 's/.*ESSID: "\(.*\)"/\1/p')"
+		json_add_string sta_bssid "$(echo "$I" | sed -n 's/.*Access Point: \(.*\)/\1/p')"
+		json_add_string sta_signal "$(echo "$I" | sed -n 's/.*Signal: \(-*[0-9]*\) dBm.*/\1/p')"
+		json_add_string sta_noise "$(echo "$I" | sed -n 's/.*Noise: \(-*[0-9]*\) dBm.*/\1/p')"
+		json_add_string sta_rate "$(echo "$I" | sed -n 's/.*Bit Rate: \(.*\)/\1/p')"
+		json_add_string sta_chan "$(echo "$I" | sed -n 's/.*Channel: \([0-9]*\).*/\1/p')"
+	fi
+	json_add_object traffic
+	rxtx eth0 eth0; rxtx eth1 eth1; rxtx "$APIF" ap; rxtx "$STIF" sta; rxtx br-lan lan
+	[ -n "$WD" ] || WD=$(ubus call network.interface.wan status 2>/dev/null | jsonfilter -e '@.l3_device' 2>/dev/null)
+	rxtx "$WD" wan
+	json_close_object
+	json_add_array clients
+	if [ -n "$APIF" ]; then
+		iwinfo "$APIF" assoclist 2>/dev/null | awk '/^[0-9A-Fa-f][0-9A-Fa-f]:/{mac=$1; sig=$2; inact=$(NF-2)} /RX:/{rx=$2" "$3; sub(/,$/,"",rx)} /TX:/{tx=$2" "$3; sub(/,$/,"",tx); print mac"|"sig"|"rx"|"tx"|"inact}' > /tmp/.assoc.$$
+		while IFS='|' read mac sig rx tx ina; do
+			L=$(grep -i " $mac " /tmp/dhcp.leases 2>/dev/null | head -1)
+			json_add_object ""; json_add_string mac "$mac"; json_add_string signal "$sig"
+			json_add_string rx "$rx"; json_add_string tx "$tx"; json_add_string inactive "$ina"
+			json_add_string ip "$(echo "$L" | cut -d' ' -f3)"; json_add_string name "$(echo "$L" | cut -d' ' -f4)"
+			json_close_object
+		done < /tmp/.assoc.$$; rm -f /tmp/.assoc.$$
+	fi
+	json_close_array
+	json_add_array leases
+	[ -f /tmp/dhcp.leases ] && while read exp mac ip name rest; do
+		json_add_object ""; json_add_string mac "$mac"; json_add_string ip "$ip"; json_add_string name "$name"; json_add_string expires "$exp"; json_close_object
+	done < /tmp/dhcp.leases
+	json_close_array
+	out "$(json_dump)" ;;
+
+scan)
+	STIF=$(ifname_of sta)
+	if [ -n "$STIF" ]; then SC="$STIF"; TMP=0
+	else
+		# AP-only: scan from a temporary STA vif with a *different* MAC (same MAC as the AP -> "up" fails -> iwinfo wlan0 scan = "Scanning not possible")
+		[ -e /tmp/.scan.lock ] && err "scan busy" 409
+		: > /tmp/.scan.lock
+		AM=$(cat /sys/class/net/$(ifname_of ap)/address 2>/dev/null); [ -n "$AM" ] || AM=$(cat /sys/class/net/eth0/address)
+		LB=$(( 0x${AM##*:} ^ 1 )); NM="${AM%:*}:$(printf %02x $LB)"
+		iw dev tmp.scan del >/dev/null 2>&1
+		if iw phy phy0 interface add tmp.scan type managed >/dev/null 2>&1; then
+			ip link set tmp.scan address "$NM" >/dev/null 2>&1; ip link set tmp.scan up >/dev/null 2>&1
+			SC=tmp.scan; TMP=1
+		else rm -f /tmp/.scan.lock; err "scan unavailable" 503; fi
+	fi
+	iwinfo "$SC" scan 2>/dev/null | awk '
+	/Address:/ { if (b!="") print b"|"s"|"c"|"q"|"e; b=$NF; s=""; c=""; q=""; e="" }
+	/ESSID:/   { s=$0; sub(/.*ESSID: /,"",s); gsub(/^"|"$/,"",s); if (s=="unknown") s="" }
+	/Channel:/ { for(i=1;i<=NF;i++) if($i=="Channel:") c=$(i+1) }
+	/Signal:/  { for(i=1;i<=NF;i++) if($i=="Signal:") q=$(i+1) }
+	/Encryption:/ { e=$0; sub(/.*Encryption: /,"",e) }
+	END { if (b!="") print b"|"s"|"c"|"q"|"e }' > /tmp/.scan.$$
+	if [ "$TMP" = 1 ]; then ip link set tmp.scan down >/dev/null 2>&1; iw dev tmp.scan del >/dev/null 2>&1; rm -f /tmp/.scan.lock; fi
+	json_init; json_add_array list
+	while IFS='|' read b s c q e; do
+		json_add_object ""; json_add_string bssid "$b"; json_add_string ssid "$s"; json_add_string channel "$c"
+		json_add_string signal "$q"; json_add_string enc "$e"; json_close_object
+	done < /tmp/.scan.$$; rm -f /tmp/.scan.$$
+	json_close_array; out "$(json_dump)" ;;
+
+log)
+	json_init; json_add_string log "$(logread 2>/dev/null | tail -n 150)"; json_add_string dmesg "$(dmesg 2>/dev/null | tail -n 60)"; out "$(json_dump)" ;;
+
+passwd)
+	[ "$M" = POST ] || err "POST only" 405
+	P=$(jget password)
+	[ ${#P} -ge 4 ] || err "Пароль слишком короткий (мин. 4)"
+	case "$P" in *"
+"*) err "bad" ;; esac
+	printf '%s\n%s\n' "$P" "$P" | passwd root >/dev/null 2>&1 || err "passwd failed" 500
+	ok ;;
+
+settime)
+	[ "$M" = POST ] || err "POST only" 405
+	TS=$(jget ts); echo "$TS" | grep -Eq '^[0-9]{9,11}$' || err ts
+	date -s "@$TS" >/dev/null 2>&1 || date -u -s "$(awk -v t=$TS 'BEGIN{print strftime("%Y-%m-%d %H:%M:%S",t,1)}')" >/dev/null 2>&1
+	ok ;;
+
+backup)
+	F=/tmp/backup-$(uci -q get system.@system[0].hostname)-$(date +%Y%m%d).tar.gz
+	sysupgrade -b "$F" >/dev/null 2>&1; [ -s "$F" ] || err "Не удалось создать архив" 500
+	echo "Content-Type: application/x-targz"
+	echo "Content-Disposition: attachment; filename=\"${F##*/}\""
+	echo; cat "$F"; rm -f "$F"; exit 0 ;;
+
+restore)
+	[ "$M" = POST ] || err "POST only" 405
+	[ "${CONTENT_LENGTH:-0}" -gt 0 ] && [ "$CONTENT_LENGTH" -lt 1048576 ] || err "size"
+	case "$CONTENT_TYPE" in application/octet-stream*) ;; *) err "bad content type" 415 ;; esac
+	head -c "$CONTENT_LENGTH" > /tmp/restore.tar.gz
+	tar -tzf /tmp/restore.tar.gz 2>/dev/null | grep -q '^etc/config/' || { rm -f /tmp/restore.tar.gz; err "Это не архив настроек"; }
+	( sleep 2; sysupgrade -r /tmp/restore.tar.gz && reboot ) >/dev/null 2>&1 </dev/null &
+	ok "Восстановлено, перезагрузка" ;;
+
+reset)
+	[ "$M" = POST ] || err "POST only" 405
+	( sleep 2; firstboot -y; reboot ) >/dev/null 2>&1 </dev/null &
+	ok ;;
+
+reboot)
+	[ "$M" = POST ] || err "POST only" 405
+	( sleep 2; reboot ) >/dev/null 2>&1 </dev/null &
+	ok ;;
+
+wifi_restart)
+	[ "$M" = POST ] || err "POST only" 405
+	( sleep 1; wifi ) >/dev/null 2>&1 </dev/null &
+	ok ;;
+
+ping)
+	[ "$M" = POST ] || err "POST only" 405
+	H=$(jget host); case "$H" in ''|*[!A-Za-z0-9.-]*) err host ;; esac; [ ${#H} -le 253 ] || err host
+	json_init; json_add_string out "$(ping -c 4 -W 2 "$H" 2>&1)"; out "$(json_dump)" ;;
+
+logout)
+	ubus call session destroy "{\"ubus_rpc_session\":\"$TOK\"}" >/dev/null 2>&1; ok ;;
+
+*) err "unknown action" 404 ;;
+esac

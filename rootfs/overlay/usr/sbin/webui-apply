@@ -1,0 +1,279 @@
+#!/bin/sh
+# Generate network / wireless / dhcp from /etc/config/webui
+# usage: webui-apply [all|net|sys] [noreload]
+. /lib/functions.sh
+
+WHAT="${1:-all}"; NORELOAD="$2"
+g() { uci -q get webui.main."$1"; }
+
+MODE=$(g mode); [ -n "$MODE" ] || MODE=ap
+
+apply_net() {
+	LAN_PROTO=$(g lan_proto); LAN_IP=$(g lan_ip); LAN_MASK=$(g lan_mask)
+	LAN_GW=$(g lan_gw); LAN_DNS=$(g lan_dns)
+	WANP=$(g wan_port); [ "$WANP" = eth1 ] && LANP=eth0 || { WANP=eth0; LANP=eth1; }
+	case "$MODE" in ap|wds) ;; *) LAN_PROTO=static ;; esac
+	LAN_IF='eth0 eth1'
+	[ "$MODE" = router ] && LAN_IF="$LANP"
+
+	# write configs as files (no per-option uci forks)
+	{
+		echo "config interface 'loopback'"
+		echo "	option ifname 'lo'"
+		echo "	option proto 'static'"
+		echo "	option ipaddr '127.0.0.1'"
+		echo "	option netmask '255.0.0.0'"
+		echo
+		echo "config globals 'globals'"
+		echo
+		echo "config interface 'lan'"
+		echo "	option type 'bridge'"
+		echo "	option ifname '$LAN_IF'"
+		if [ "$LAN_PROTO" = dhcp ]; then
+			echo "	option proto 'dhcp'"
+		else
+			echo "	option proto 'static'"
+			echo "	option ipaddr '$LAN_IP'"
+			echo "	option netmask '$LAN_MASK'"
+			[ -n "$LAN_GW" ] && echo "	option gateway '$LAN_GW'"
+			for d in $LAN_DNS; do echo "	list dns '$d'"; done
+		fi
+		echo "	option ipv6 '0'"
+		echo "	option igmp_snooping '0'"
+		case "$MODE" in
+			router|wisp)
+				echo
+				echo "config interface 'wan'"
+				[ "$MODE" = router ] && echo "	option ifname '$WANP'"
+				WP=$(g wan_proto)
+				[ "$WP" = pppoe ] && [ "$MODE" = wisp ] && WP=dhcp
+				case "$WP" in
+					static)
+						echo "	option proto 'static'"
+						echo "	option ipaddr '$(g wan_ip)'"
+						echo "	option netmask '$(g wan_mask)'"
+						echo "	option gateway '$(g wan_gw)'"
+						for d in $(g wan_dns); do echo "	list dns '$d'"; done
+						;;
+					pppoe)
+						echo "	option proto 'pppoe'"
+						echo "	option username '$(g ppp_user)'"
+						echo "	option password '$(g ppp_pass)'"
+						;;
+					*)
+						echo "	option proto 'dhcp'"
+						WDNS=$(g wan_dns)
+						if [ -n "$WDNS" ]; then
+							echo "	option peerdns '0'"
+							for d in $WDNS; do echo "	list dns '$d'"; done
+						fi
+						;;
+				esac
+				M=$(g wan_mtu); [ -n "$M" ] && echo "	option mtu '$M'"
+				;;
+			repeater|client)
+				echo
+				echo "config interface 'wwan'"
+				echo "	option proto 'dhcp'"
+				echo
+				echo "config interface 'stabridge'"
+				echo "	option proto 'relay'"
+				echo "	list network 'lan'"
+				echo "	list network 'wwan'"
+				;;
+		esac
+	} > /etc/config/network
+
+	CH=$(g channel); HT=$(g htmode); TX=$(g txpower); DIST=$(g distance)
+	HAS_STA=0; HAS_AP=1
+	case "$MODE" in repeater|wisp|client|wds) HAS_STA=1 ;; esac
+	[ "$MODE" = client ] && HAS_AP=0
+	[ "$(g ap_on)" = 0 ] && HAS_AP=0
+
+	{
+		echo "config wifi-device 'radio0'"
+		echo "	option type 'mac80211'"
+		echo "	option path 'platform/ahb/18100000.wmac'"
+		echo "	option hwmode '11g'"
+		echo "	option channel '${CH:-1}'"
+		echo "	option htmode '${HT:-HT20}'"
+		[ -n "$TX" ] && echo "	option txpower '$TX'"
+		[ -n "$DIST" ] && [ "$DIST" != 0 ] && echo "	option distance '$DIST'"
+		[ "$HT" = HT40 ] && echo "	option noscan '0'"
+		if [ $HAS_STA = 1 ]; then
+			SE=$(g sta_enc); [ -n "$SE" ] || SE=psk2
+			echo
+			echo "config wifi-iface 'sta'"
+			echo "	option device 'radio0'"
+			echo "	option mode 'sta'"
+			echo "	option ssid '$(g sta_ssid)'"
+			B=$(g sta_bssid); [ -n "$B" ] && echo "	option bssid '$B'"
+			echo "	option encryption '$SE'"
+			[ "$SE" != none ] && echo "	option key '$(g sta_key)'"
+			case "$MODE" in
+				wisp) echo "	option network 'wan'" ;;
+				wds)  echo "	option network 'lan'"; echo "	option wds '1'" ;;
+				*)    echo "	option network 'wwan'" ;;
+			esac
+		fi
+		echo
+		echo "config wifi-iface 'ap'"
+		echo "	option device 'radio0'"
+		echo "	option mode 'ap'"
+		echo "	option network 'lan'"
+		echo "	option ssid '$(g ssid)'"
+		E=$(g enc); echo "	option encryption '${E:-psk2}'"
+		[ "$E" != none ] && echo "	option key '$(g key)'"
+		[ "$(g hidden)" = 1 ] && echo "	option hidden '1'"
+		[ "$(g isolate)" = 1 ] && echo "	option isolate '1'"
+		[ "$(g wmm)" = 0 ] && echo "	option wmm '0'"
+		MA=$(g maxassoc); [ -n "$MA" ] && [ "$MA" != 0 ] && echo "	option maxassoc '$MA'"
+		MF=$(g macfilter)
+		if [ "$MF" = allow ] || [ "$MF" = deny ]; then
+			echo "	option macfilter '$MF'"
+			for m in $(g maclist); do echo "	list maclist '$m'"; done
+		fi
+		[ $HAS_AP = 1 ] || echo "	option disabled '1'"
+		[ "$MODE" = wds ] && echo "	option wds '1'"
+	} > /etc/config/wireless
+
+	DH=$(g dhcp_on)
+	case "$MODE" in repeater|client|wds) DH=0 ;; esac
+	[ "$LAN_PROTO" = dhcp ] && DH=0
+	{
+		echo "config dnsmasq"
+		echo "	option domainneeded '1'"
+		echo "	option boguspriv '1'"
+		echo "	option localise_queries '1'"
+		echo "	option rebind_protection '1'"
+		echo "	option rebind_localhost '1'"
+		echo "	option local '/lan/'"
+		echo "	option domain 'lan'"
+		echo "	option expandhosts '1'"
+		echo "	option authoritative '1'"
+		echo "	option readethers '1'"
+		echo "	option leasefile '/tmp/dhcp.leases'"
+		echo "	option resolvfile '/tmp/resolv.conf.auto'"
+		echo "	option nonwildcard '1'"
+		echo "	option localservice '1'"
+		echo "	option cachesize '50'"
+		echo "	option filter_aaaa '1'"
+		echo
+		echo "config dhcp 'lan'"
+		echo "	option interface 'lan'"
+		if [ "$DH" = 1 ]; then
+			echo "	option start '$(g dhcp_start)'"
+			echo "	option limit '$(g dhcp_limit)'"
+			echo "	option leasetime '$(g dhcp_lease)'"
+		else
+			echo "	option ignore '1'"
+		fi
+		echo
+		echo "config dhcp 'wan'"
+		echo "	option interface 'wan'"
+		echo "	option ignore '1'"
+	} > /etc/config/dhcp
+	export WEBUI_DHCP="$DH"
+
+	if [ "$MODE" = router ] || [ "$MODE" = wisp ]; then
+		cat > /etc/config/firewall <<'EOF2'
+config defaults
+	option syn_flood '1'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone
+	option name 'lan'
+	list network 'lan'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+
+config zone
+	option name 'wan'
+	list network 'wan'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'
+
+config forwarding
+	option src 'lan'
+	option dest 'wan'
+
+config rule
+	option name 'Allow-DHCP-Renew'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '68'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-Ping'
+	option src 'wan'
+	option proto 'icmp'
+	option icmp_type 'echo-request'
+	option target 'ACCEPT'
+EOF2
+		FW=1
+	else
+		FW=0
+	fi
+}
+
+apply_sys() {
+	# crontab written for optional later use; crond is not started by default
+	mkdir -p /etc/crontabs
+	grep -v '#webui' /etc/crontabs/root 2>/dev/null > /tmp/.cron.$$
+	if [ "$(g wd_on)" = 1 ]; then
+		echo "* * * * * /usr/sbin/webui-watchdog #webui" >> /tmp/.cron.$$
+	fi
+	if [ "$(g rb_on)" = 1 ]; then
+		T=$(g rb_time); H=${T%%:*}; M=${T##*:}; D=$(g rb_days); [ -n "$D" ] || D='*'
+		H=${H#0}; M=${M#0}; [ -n "$H" ] || H=0; [ -n "$M" ] || M=0
+		case "$H$M" in *[!0-9]*|'') H=4; M=0 ;; esac
+		echo "$M $H * * $D sleep 70 && reboot #webui" >> /tmp/.cron.$$
+	fi
+	mv /tmp/.cron.$$ /etc/crontabs/root
+	if [ "$(g led_on)" = 0 ]; then
+		for l in /sys/class/leds/*; do echo none > $l/trigger; echo 0 > $l/brightness; done 2>/dev/null
+	fi
+}
+
+start_stop_dnsmasq() {
+	if [ "$WEBUI_DHCP" = 1 ]; then
+		/etc/init.d/dnsmasq enable >/dev/null 2>&1
+		[ "$NORELOAD" = noreload ] || /etc/init.d/dnsmasq restart
+	else
+		/etc/init.d/dnsmasq stop >/dev/null 2>&1
+		/etc/init.d/dnsmasq disable >/dev/null 2>&1
+	fi
+}
+
+case "$WHAT" in
+	wifi|net|all) apply_net ;;
+esac
+case "$WHAT" in
+	sys|all) apply_sys ;;
+esac
+
+if [ "$NORELOAD" != noreload ]; then
+	case "$WHAT" in
+	wifi)
+		# only radio/AP/MAC filter changed — do not tear down br-lan/eth
+		wifi reload >/dev/null 2>&1 || /sbin/wifi up >/dev/null 2>&1 || true
+		;;
+	net|all)
+		if [ "$FW" = 1 ]; then /etc/init.d/firewall enable; else /etc/init.d/firewall disable; /etc/init.d/firewall stop; fi 2>/dev/null
+		/etc/init.d/network restart
+		start_stop_dnsmasq
+		[ "$FW" = 1 ] && /etc/init.d/firewall restart
+		;;
+	esac
+else
+	if [ "$FW" = 1 ]; then /etc/init.d/firewall enable; else /etc/init.d/firewall disable; fi 2>/dev/null
+	case "$WHAT" in net|all) start_stop_dnsmasq ;; esac
+fi
+exit 0

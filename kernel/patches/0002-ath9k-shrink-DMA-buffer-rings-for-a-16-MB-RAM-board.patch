@@ -1,0 +1,36 @@
+From f45cf3e078ffbcbf165fb68a19b25a4a24ded5cf Mon Sep 17 00:00:00 2001
+From: REP9345 firmware contributors <noreply@example.invalid>
+Date: Sun, 6 Dec 2026 14:01:32 +0500
+Subject: [PATCH 2/5] ath9k: shrink DMA/buffer rings for a 16 MB RAM board
+
+ATH_RXBUF 512->48, ATH_TXBUF 512->64, ATH_TXBUF_RESERVE 5->2, ATH_BCBUF 8->2.
+---
+ drivers/net/wireless/ath/ath9k/ath9k.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
+index 25533f9..1162c73 100644
+--- a/drivers/net/wireless/ath/ath9k/ath9k.h
++++ b/drivers/net/wireless/ath/ath9k/ath9k.h
+@@ -89,9 +89,9 @@ int ath_descdma_setup(struct ath_softc *sc, struct ath_descdma *dd,
+ 		(_l) &= ((_sz) - 1);		\
+ 	} while (0)
+ 
+-#define ATH_RXBUF               512
+-#define ATH_TXBUF               512
+-#define ATH_TXBUF_RESERVE       5
++#define ATH_RXBUF               48
++#define ATH_TXBUF               64
++#define ATH_TXBUF_RESERVE       2
+ #define ATH_TXMAXTRY            13
+ #define ATH_MAX_SW_RETRIES      30
+ 
+@@ -695,7 +695,7 @@ void ath9k_set_txpower(struct ath_softc *sc, struct ieee80211_vif *vif);
+  * number of beacon intervals, the game's up.
+  */
+ #define BSTUCK_THRESH           	9
+-#define	ATH_BCBUF               	8
++#define	ATH_BCBUF               	2
+ #define ATH_DEFAULT_BINTVAL     	100 /* TU */
+ #define ATH_DEFAULT_BMISS_LIMIT 	10
+ 

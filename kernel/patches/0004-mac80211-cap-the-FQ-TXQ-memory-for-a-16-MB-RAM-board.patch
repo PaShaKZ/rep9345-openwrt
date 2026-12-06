@@ -1,0 +1,65 @@
+From beac030defb723e29e7e72a3f50641a17e11f2a6 Mon Sep 17 00:00:00 2001
+From: REP9345 firmware contributors <noreply@example.invalid>
+Date: Sun, 6 Dec 2026 14:01:32 +0500
+Subject: [PATCH 4/5] mac80211: cap the FQ/TXQ memory for a 16 MB RAM board
+
+flows 4096->256, limit 256 packets, memory_limit 256 KiB,
+CoDel target 5 ms / interval 50 ms.
+---
+ net/mac80211/tx.c | 32 +++++++++++++-------------------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
+
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 7e62a55..a996494 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -1442,36 +1442,30 @@ int ieee80211_txq_setup_flows(struct ieee80211_local *local)
+ 	struct fq *fq = &local->fq;
+ 	int ret;
+ 	int i;
+-	bool supp_vht = false;
+-	enum nl80211_band band;
+ 
+ 	if (!local->ops->wake_tx_queue)
+ 		return 0;
+ 
+-	ret = fq_init(fq, 4096);
++	/* 4096 flows * (fq_flow + codel_vars) is ~300 KiB on 32-bit; 256 is plenty
++	 * for a 16 MB AP/repeater and frees that slab for GFP_ATOMIC RX refill.
++	 */
++	ret = fq_init(fq, 256);
+ 	if (ret)
+ 		return ret;
+ 
+ 	/*
+-	 * If the hardware doesn't support VHT, it is safe to limit the maximum
+-	 * queue size. 4 Mbytes is 64 max-size aggregates in 802.11n.
++	 * fq_init defaults: limit 8192, memory_limit 16 MiB; non-VHT used to
++	 * drop that only to 4 MiB. AR9561 has no VHT, ath9k implements
++	 * wake_tx_queue, so FQ is active — 4 MiB of queued frames will
++	 * exhaust ~11 MiB managed RAM during forwarding. Cap hard.
++	 * (AQL is not in 4.14.)
+ 	 */
+-	for (band = 0; band < NUM_NL80211_BANDS; band++) {
+-		struct ieee80211_supported_band *sband;
+-
+-		sband = local->hw.wiphy->bands[band];
+-		if (!sband)
+-			continue;
+-
+-		supp_vht = supp_vht || sband->vht_cap.vht_supported;
+-	}
+-
+-	if (!supp_vht)
+-		fq->memory_limit = 4 << 20; /* 4 Mbytes */
++	fq->limit = 256;
++	fq->memory_limit = 256 << 10; /* 256 KiB */
+ 
+ 	codel_params_init(&local->cparams);
+-	local->cparams.interval = MS2TIME(100);
+-	local->cparams.target = MS2TIME(20);
++	local->cparams.interval = MS2TIME(50);
++	local->cparams.target = MS2TIME(5);
+ 	local->cparams.ecn = true;
+ 
+ 	local->cvars = kcalloc(fq->flows_cnt, sizeof(local->cvars[0]),

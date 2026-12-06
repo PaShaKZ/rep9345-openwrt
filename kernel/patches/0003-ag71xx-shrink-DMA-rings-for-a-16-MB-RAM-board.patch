@@ -1,0 +1,31 @@
+From 488f2f3aef23762c2a8fb4eae816ceed04bb2bd6 Mon Sep 17 00:00:00 2001
+From: REP9345 firmware contributors <noreply@example.invalid>
+Date: Sun, 6 Dec 2026 14:01:32 +0500
+Subject: [PATCH 3/5] ag71xx: shrink DMA rings for a 16 MB RAM board
+
+TX 128->16, RX 256->32 (default and max). The QCA956x MAC has no TX
+descriptor split, so 16 descriptors are 16 packets.
+---
+ drivers/net/ethernet/atheros/ag71xx/ag71xx.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/atheros/ag71xx/ag71xx.h b/drivers/net/ethernet/atheros/ag71xx/ag71xx.h
+index fde9db3..2ae67e9 100644
+--- a/drivers/net/ethernet/atheros/ag71xx/ag71xx.h
++++ b/drivers/net/ethernet/atheros/ag71xx/ag71xx.h
+@@ -62,11 +62,11 @@
+ #define AG71XX_TX_RING_SPLIT		512
+ #define AG71XX_TX_RING_DS_PER_PKT	DIV_ROUND_UP(AG71XX_TX_MTU_LEN, \
+ 						     AG71XX_TX_RING_SPLIT)
+-#define AG71XX_TX_RING_SIZE_DEFAULT	128
+-#define AG71XX_RX_RING_SIZE_DEFAULT	256
++#define AG71XX_TX_RING_SIZE_DEFAULT	16
++#define AG71XX_RX_RING_SIZE_DEFAULT	32
+ 
+-#define AG71XX_TX_RING_SIZE_MAX		128
+-#define AG71XX_RX_RING_SIZE_MAX		256
++#define AG71XX_TX_RING_SIZE_MAX		16
++#define AG71XX_RX_RING_SIZE_MAX		32
+ 
+ #ifdef CONFIG_AG71XX_DEBUG
+ #define DBG(fmt, args...)	pr_debug(fmt, ## args)

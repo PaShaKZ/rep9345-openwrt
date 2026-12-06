@@ -1,0 +1,12 @@
+etc/modules.d/ath9k
+etc/rc.d/S00urngd
+etc/rc.d/S19dnsmasq
+etc/rc.d/S50cron
+etc/rc.d/S98sysntpd
+lib/modules/4.14.275/ath.ko
+lib/modules/4.14.275/ath9k.ko
+lib/modules/4.14.275/ath9k_common.ko
+lib/modules/4.14.275/ath9k_hw.ko
+lib/modules/4.14.275/cfg80211.ko
+lib/modules/4.14.275/compat.ko
+lib/modules/4.14.275/mac80211.ko
