@@ -1,11 +1,11 @@
 <!-- Draft for forum.openwrt.org, category: "Installing and Using OpenWrt" > "Device Support" / "Unsupported hardware".
-     Replace {{GITHUB_URL}} before posting. Do not post the vendor bootloader or any dump. -->
+     Replace https://github.com/PaShaKZ/rep9345-openwrt before posting. Do not post the vendor bootloader or any dump. -->
 
 # [Community build] ZUXIANG REP9345 (TP9343/AR9561, 16 MB RAM, 8 MB flash mod) – OpenWrt 19.07.10 based AP/repeater firmware
 
 Hi all,
 
-this is not an official OpenWrt device and not a "supported" port – it is a **community build for an unsupported cheap repeater**, shared in case somebody else owns the same unit. Source and release: {{GITHUB_URL}}
+this is not an official OpenWrt device and not a "supported" port – it is a **community build for an unsupported cheap repeater**, shared in case somebody else owns the same unit. Source and release: https://github.com/PaShaKZ/rep9345-openwrt
 
 **Device**
 
